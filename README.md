@@ -21,7 +21,9 @@ The tools appear in Claude Code as `mcp__plugin_kumiq_kumiq__<tool>`.
 
 ## Install
 
-If you use KumiQ's internal plugin, remove it and its marketplace first. Both use the name `kumiq` and provide the same tool names, so having both causes conflicts:
+If you use KumiQ's internal plugin, remove it and its marketplace first. Both use the name `kumiq` and provide the same tool names, so having both causes conflicts.
+
+Removing the marketplace also removes every other plugin you installed from it. Run `/plugin` first and check the **Installed** tab for other plugins from the `kumiq` marketplace. Then run:
 
 ```text
 /plugin uninstall kumiq@kumiq
@@ -78,7 +80,11 @@ Get the KumiQ standards for this bug fix before you start.
 Claude Code doesn't auto-update third-party marketplaces by default. To get a new version:
 
 - In a session, run `/plugin`, open the **Marketplaces** tab, select `kumiq` and choose **Update marketplace**. Or turn on auto-update for it there.
-- Or from your shell:
+- Or from your shell, refresh the marketplace listing first, then update the plugin:
+
+  ```bash
+  claude plugin marketplace update kumiq
+  ```
 
   ```bash
   claude plugin update kumiq@kumiq
