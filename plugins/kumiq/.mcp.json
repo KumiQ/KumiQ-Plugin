@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "kumiq": {
+      "type": "http",
+      "url": "https://mcp.kumiq.app/mcp",
+      "oauth": {
+        "clientId": "5s2fop3sdlppooitbt4kcj5hp1",
+        "callbackPort": 19271
+      }
+    }
+  }
+}

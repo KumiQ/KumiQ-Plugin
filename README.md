@@ -1,0 +1,115 @@
+# KumiQ plugin for Claude Code
+
+> **Alpha.** This plugin is in early testing. It needs a KumiQ account, and its behavior may change between versions. See [Alpha limitations](#alpha-limitations).
+
+[KumiQ](https://www.kumiq.app) keeps your company's engineering standards and workflows in one place. This plugin connects Claude Code to KumiQ, so Claude can look up the standards that apply to a task before it changes your code.
+
+## What the plugin provides
+
+- **The KumiQ MCP server.** Claude can call these tools:
+  - `get_standards`: the standards that apply to the kind of work (for example a bug fix, a config change or docs), plus guidance on which workflow to follow.
+  - `get_standard`: one standard in full.
+  - `list_workflow_skills` and `get_workflow_skill`: your company's workflow skills for each stage of the work (specification, planning, implementation, review).
+- **A session-start reminder.** When a session starts, resumes, is cleared or is compacted, the plugin reminds Claude to retrieve KumiQ standards before changing files. The reminder is advice only and blocks nothing.
+
+The tools appear in Claude Code as `mcp__plugin_kumiq_kumiq__<tool>`.
+
+## Requirements
+
+- [Claude Code](https://code.claude.com/docs).
+- A KumiQ account that belongs to a company. No account yet? Request access at [kumiq.app](https://www.kumiq.app).
+
+## Install
+
+If you use KumiQ's internal plugin, remove it and its marketplace first. Both use the name `kumiq` and provide the same tool names, so having both causes conflicts:
+
+```text
+/plugin uninstall kumiq@kumiq
+/plugin marketplace remove kumiq
+```
+
+In a Claude Code session, add this marketplace and install the plugin:
+
+```text
+/plugin marketplace add KumiQ/KumiQ-Plugin
+/plugin install kumiq@kumiq
+```
+
+Or from your shell:
+
+```bash
+claude plugin marketplace add KumiQ/KumiQ-Plugin
+```
+
+```bash
+claude plugin install kumiq@kumiq
+```
+
+Then run `/reload-plugins`, or start a new session.
+
+## Sign in
+
+The plugin uses Claude Code's built-in OAuth sign-in. You don't need an API key.
+
+1. In a Claude Code session, run `/mcp`.
+2. Select the plugin's server, `plugin:kumiq:kumiq`, then choose to authenticate.
+3. Sign in to KumiQ in the browser window that opens.
+
+Or sign in from your shell:
+
+```bash
+claude mcp login plugin:kumiq:kumiq
+```
+
+The browser sends you back to Claude Code at `http://localhost:19271/callback`. KumiQ registers only this port, so port **19271** must be free while you sign in. If sign-in fails because the port is in use, close the program using it and try again. On macOS or Linux, `lsof -i :19271` shows which program that is.
+
+Claude Code stores your sign-in in your system keychain (macOS) or its credentials file, and refreshes it when it expires.
+
+## Use
+
+Start working as usual. At the start of each session, Claude is reminded to call `get_standards` before changing files. You can also ask for it directly, for example:
+
+```text
+Get the KumiQ standards for this bug fix before you start.
+```
+
+## Update
+
+Claude Code doesn't auto-update third-party marketplaces by default. To get a new version:
+
+- In a session, run `/plugin`, open the **Marketplaces** tab, select `kumiq` and choose **Update marketplace**. Or turn on auto-update for it there.
+- Or from your shell:
+
+  ```bash
+  claude plugin update kumiq@kumiq
+  ```
+
+See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
+
+## Alpha limitations
+
+- **No edit enforcement.** The alpha only reminds Claude to retrieve standards. It doesn't block edits made without them. Enforcement is planned for a later update.
+- **No usage metrics.** The alpha's hooks send no data. Metrics are planned for a later update, and [PRIVACY.md](PRIVACY.md) will be updated before they ship.
+- **Claude Code only.** Other AI coding agents aren't supported yet.
+
+## Troubleshooting
+
+| Problem | What to do |
+| :- | :- |
+| `plugin:kumiq:kumiq` shows as needing authentication in `/mcp` | Your sign-in is missing or expired. Sign in again from `/mcp`. |
+| Sign-in fails with a port or redirect error | Free port 19271 (see [Sign in](#sign-in)), then try again. |
+| Tools fail with 401 | Your sign-in is no longer valid. Sign in again from `/mcp`. |
+| Tools fail with 403, or you're signed in but get no standards | Your account isn't linked to a KumiQ company yet. Contact KumiQ through [kumiq.app](https://www.kumiq.app). |
+| The `plugin:kumiq:kumiq` server can't connect | Check your network connection to `https://mcp.kumiq.app`. Run `/mcp` to see the server's status. |
+| Tool names conflict or appear twice | Uninstall KumiQ's internal `kumiq` plugin. See [Install](#install). |
+
+## Privacy and security
+
+- [PRIVACY.md](PRIVACY.md) explains what the plugin sends and where.
+- [SECURITY.md](SECURITY.md) explains how to report a vulnerability.
+
+This repository contains configuration and documentation only. KumiQ's standards and the server's logic stay on KumiQ's servers.
+
+## License
+
+[MIT](LICENSE)
