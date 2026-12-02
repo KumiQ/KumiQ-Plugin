@@ -17,7 +17,7 @@ The tools appear in Claude Code as `mcp__plugin_kumiq_kumiq__<tool>`.
 ## Requirements
 
 - [Claude Code](https://code.claude.com/docs).
-- A KumiQ account that belongs to a company. An account without a company can sign in but can't connect. No account yet? Request access at [kumiq.app](https://www.kumiq.app).
+- A KumiQ account that belongs to a company. An account without a company can sign in but can't connect. No account yet? [Request access](https://www.kumiq.app/contact) and mention the Claude Code plugin. We reply within 2 business days.
 
 ## Install
 
@@ -103,11 +103,15 @@ See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 | Problem | What to do |
 | :- | :- |
 | `plugin:kumiq:kumiq` shows as needing authentication in `/mcp` | Your sign-in is missing or expired. Sign in again from `/mcp`. If it still needs authentication right after sign-in succeeds, see the next row. |
-| Sign-in succeeds, but the server immediately needs authentication again | Your KumiQ account isn't linked to a company yet, so KumiQ refuses the connection. Signing in again won't help. Contact KumiQ through [kumiq.app](https://www.kumiq.app) to have your account linked. |
+| Sign-in succeeds, but the server immediately needs authentication again | Your KumiQ account isn't linked to a company yet, so KumiQ refuses the connection. Signing in again won't help. [Contact KumiQ](https://www.kumiq.app/contact) to have your account linked. |
 | Sign-in fails with a port or redirect error | Free port 19271 (see [Sign in](#sign-in)), then try again. |
 | Tools fail with 401 | Your sign-in is no longer valid. Sign in again from `/mcp`. |
 | The `plugin:kumiq:kumiq` server can't connect | Check your network connection to `https://mcp.kumiq.app`. Run `/mcp` to see the server's status. |
 | Tool names conflict or appear twice | Uninstall KumiQ's internal `kumiq` plugin. See [Install](#install). |
+
+## Feedback
+
+This is an alpha, and we want to hear what works and what doesn't. [Open an issue](https://github.com/KumiQ/KumiQ-Plugin/issues) for bugs, confusing steps or ideas. Issues are public, so don't include your company's standards, code or anything confidential. Report security problems privately, as described in [SECURITY.md](SECURITY.md).
 
 ## Privacy and security
 
