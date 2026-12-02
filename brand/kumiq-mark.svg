@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="kumiq-mark-title">
+  <title id="kumiq-mark-title">KumiQ</title>
+  <!-- Source for plugins/kumiq/.claude-plugin/icon.png (rsvg-convert -w 1024 -h 1024). Colors match kumiq-logo.svg. -->
+  <rect x="16" y="16" width="992" height="992" rx="200" fill="#006eff"/>
+  <g fill="#060606">
+    <!-- Stem and arm: diagonals at 45 degrees (x+y = 900 and x+y = 1080). -->
+    <path d="M236 190H376V524L582 318H762L236 844Z"/>
+    <!-- Leg: parallel to the arm across a 100-unit gap (x+y = 1180), sitting on the stem's baseline. -->
+    <path d="M474 706L560 620L784 844H612Z"/>
+  </g>
+</svg>
