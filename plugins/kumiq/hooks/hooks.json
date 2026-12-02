@@ -1,0 +1,16 @@
+{
+  "description": "Advisory KumiQ reminder at session start. It does not block any action.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"KumiQ: before you change files, call the KumiQ get_standards tool with the task types that fit the work, resolve any unresolved_context entries it returns, and follow its workflow_guidance. Call it again when the kind of work changes or the guidance is no longer in context. If the KumiQ server is unavailable or signed out, tell the user instead of guessing at standards.\"}}'",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
