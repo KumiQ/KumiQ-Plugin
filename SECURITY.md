@@ -16,7 +16,7 @@ Your sign-in tokens are stored by Claude Code on your machine, never in this rep
 
 ## Trust assumption
 
-The plugin asks Claude to retrieve KumiQ standards and to follow the workflow guidance the server returns. Claude treats that content as instructions for your session. So you are trusting:
+The plugin asks Claude to retrieve KumiQ standards. Claude treats the standards and workflow guidance the server returns as instructions for your session. So you are trusting:
 
 - **KumiQ's server** (`https://mcp.kumiq.app`) to return only your company's standards and guidance.
 - **Your company's KumiQ admins**, who write those standards.

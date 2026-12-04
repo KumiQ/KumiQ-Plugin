@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"KumiQ: before you change files, call the KumiQ get_standards tool with the task types that fit the work, resolve any unresolved_context entries it returns, and follow its workflow_guidance. Call it again when the kind of work changes or the guidance is no longer in context. If the KumiQ server is unavailable or signed out, tell the user instead of guessing at standards.\"}}'",
+            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"The KumiQ plugin is installed. KumiQ provides the engineering standards and workflow skills of your company. Before changing files for a task, call the KumiQ get_standards tool with the task types that fit the work. If its result has entries in unresolved_context, call it once more with task types from the taxonomy it returns. Retrieve the standards again when the kind of work changes or they are no longer in context. Use list_workflow_skills and get_workflow_skill for the workflow stages. If the KumiQ server is unavailable or signed out, tell the user instead of guessing what the standards contain.\"}}'",
             "timeout": 10
           }
         ]

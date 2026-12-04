@@ -2,6 +2,10 @@
 
 All notable changes to the KumiQ plugin are listed here. Versions follow [semantic versioning](https://semver.org).
 
+## 0.1.1 (alpha)
+
+- Rewords the session-start reminder. It now says what KumiQ provides and when to call `get_standards`, without telling Claude to follow the guidance the server returns. It still asks Claude to call `get_standards` once more with known task types when `unresolved_context` in the result has entries. This prepares the plugin for Anthropic's directory. It is still advice only and blocks nothing.
+
 ## 0.1.0 (alpha)
 
 First public alpha.
