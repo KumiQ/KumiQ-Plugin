@@ -2,6 +2,10 @@
 
 All notable changes to the KumiQ plugin are listed here. Versions follow [semantic versioning](https://semver.org).
 
+## 0.1.6 (alpha)
+
+- The READMEs now describe all six KumiQ tools. `list_standard_companies` and `list_company_standards` show your company and its current standards: company users see only their own company, and KumiQ staff can choose any company. The plugin-folder README described them as staff-only, and the main README didn't list them. PRIVACY.md now lists company IDs and repository names among the tool arguments. The plugin's behavior is unchanged.
+
 ## 0.1.5 (alpha)
 
 - Updates the KumiQ Proprietary License. Installing and using the plugin now needs a KumiQ account that KumiQ has granted access to, on a paid subscription or a free trial, alpha, beta or pilot program, or another written agreement with KumiQ, under the terms KumiQ provides for it. The license also lets Anthropic install, run and test the plugin to review its directory listing. The description and READMEs now say this instead of requiring a paid subscription. The plugin's behavior is unchanged.
