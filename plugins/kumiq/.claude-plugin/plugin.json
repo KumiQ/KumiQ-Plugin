@@ -1,8 +1,8 @@
 {
   "name": "kumiq",
   "displayName": "KumiQ",
-  "version": "0.1.3",
-  "description": "Your company's KumiQ engineering standards and workflow skills in Claude Code. Alpha: requires a KumiQ account.",
+  "version": "0.1.4",
+  "description": "Your company's KumiQ engineering standards and workflow skills in Claude Code. Alpha: requires a KumiQ account and an active paid KumiQ subscription or another written agreement with KumiQ.",
   "author": {
     "name": "KumiQ",
     "url": "https://www.kumiq.app"
