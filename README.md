@@ -108,6 +108,7 @@ See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 | Tools fail with 401 | Your sign-in is no longer valid. Sign in again from `/mcp`. |
 | The `plugin:kumiq:kumiq` server can't connect | Check your network connection to `https://mcp.kumiq.app`. Run `/mcp` to see the server's status. |
 | Tool names conflict or appear twice | Uninstall KumiQ's internal `kumiq` plugin. See [Install](#install). |
+| No KumiQ tools, and `/mcp` shows a claude.ai KumiQ connector (for example `claude.ai KumiQ`) instead of `plugin:kumiq:kumiq` | KumiQ was also added as a connector in claude.ai. Claude Code then uses that connector instead of the plugin's server, and while the connector isn't signed in, no KumiQ tools appear. In claude.ai, open **Settings → Connectors**, remove the KumiQ connector, then restart Claude Code. If your organization added the connector, ask your claude.ai admin to remove it. |
 
 ## Feedback
 
