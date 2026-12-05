@@ -2,6 +2,10 @@
 
 All notable changes to the KumiQ plugin are listed here. Versions follow [semantic versioning](https://semver.org).
 
+## 0.1.2 (alpha)
+
+- Rewords the session-start reminder as facts instead of instructions, the same way the KumiQ server's guidance was reworded (KUM-83). It says when a task is covered by your company's standards, what a second call does when `unresolved_context` has entries, when standards are retrieved again, and that an unavailable or signed-out server is reported to the user. It is still advice only and blocks nothing.
+
 ## 0.1.1 (alpha)
 
 - Rewords the session-start reminder. It now says what KumiQ provides and when to call `get_standards`, without telling Claude to follow the guidance the server returns. It still asks Claude to call `get_standards` once more with known task types when `unresolved_context` in the result has entries. This prepares the plugin for Anthropic's directory. It is still advice only and blocks nothing.
