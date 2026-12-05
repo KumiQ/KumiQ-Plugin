@@ -12,17 +12,26 @@ any right to use the Software.
    set out in Section 2.
 2. Permitted use
    You may install and use the Software only:
-   (a) while you, or the organization you act for, hold an active paid KumiQ
-       subscription or another written agreement with KumiQ that permits it;
-       and
-   (b) in accordance with the KumiQ Terms of Service and that agreement.
-   This permission ends automatically when the subscription or agreement ends.
-3. Distribution through Anthropic
+   (a) while you, or the organization you act for, hold an active KumiQ
+       account that KumiQ has granted access to, whether on a paid
+       subscription or on a free trial, alpha, beta, or pilot program
+       offered by KumiQ, or under another written agreement with KumiQ that
+       permits it; and
+   (b) in accordance with any terms KumiQ provides for that account or
+       program, such as terms of service, an order form, a subscription
+       agreement, or alpha or beta program terms.
+   This permission ends automatically when that account, program, or
+   agreement ends, or when KumiQ withdraws access to it.
+3. Anthropic
    KumiQ grants Anthropic PBC and its affiliates a non-exclusive, worldwide,
-   royalty-free right to host, reproduce, display, and distribute the Software
-   through Anthropic's plugin and connector directories and related Claude
-   products, solely so that users can discover and install it. Use of the
-   Software by those users remains subject to Section 2.
+   royalty-free right to:
+   (a) host, reproduce, display, and distribute the Software through
+       Anthropic's plugin and connector directories and related Claude
+       products, solely so that users can discover and install it; and
+   (b) install, run, test, scan, and inspect the Software, including with
+       test accounts that KumiQ provides, to review, approve, monitor, and
+       enforce its directory listing and Anthropic's directory policies.
+   Use of the Software by directory users remains subject to Section 2.
 4. GitHub
    Where the Software is hosted in a public GitHub repository, GitHub users
    may view and fork it only to the extent required by the GitHub Terms of

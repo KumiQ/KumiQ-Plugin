@@ -2,6 +2,10 @@
 
 All notable changes to the KumiQ plugin are listed here. Versions follow [semantic versioning](https://semver.org).
 
+## 0.1.5 (alpha)
+
+- Updates the KumiQ Proprietary License. Installing and using the plugin now needs a KumiQ account that KumiQ has granted access to, on a paid subscription or a free trial, alpha, beta or pilot program, or another written agreement with KumiQ, under the terms KumiQ provides for it. The license also lets Anthropic install, run and test the plugin to review its directory listing. The description and READMEs now say this instead of requiring a paid subscription. The plugin's behavior is unchanged.
+
 ## 0.1.4 (alpha)
 
 - The plugin's description now says that it needs an active paid KumiQ subscription or another written agreement with KumiQ, as its license requires. The plugin's behavior is unchanged.
