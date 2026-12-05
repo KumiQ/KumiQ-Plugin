@@ -2,6 +2,10 @@
 
 All notable changes to the KumiQ plugin are listed here. Versions follow [semantic versioning](https://semver.org).
 
+## 0.1.4 (alpha)
+
+- The plugin's description now says that it needs an active paid KumiQ subscription or another written agreement with KumiQ, as its license requires. The plugin's behavior is unchanged.
+
 ## 0.1.3 (alpha)
 
 - Changes the license from MIT to the KumiQ Proprietary License (see [LICENSE](LICENSE)). Installing and using the plugin now needs an active paid KumiQ subscription or another written agreement with KumiQ. A copy of the license is now in the plugin folder, so it is installed with the plugin. Versions 0.1.0 to 0.1.2 remain available under the MIT License. The plugin's behavior is unchanged.
