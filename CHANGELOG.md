@@ -2,6 +2,10 @@
 
 All notable changes to the KumiQ plugin are listed here. Versions follow [semantic versioning](https://semver.org).
 
+## 0.1.3 (alpha)
+
+- Changes the license from MIT to the KumiQ Proprietary License (see [LICENSE](LICENSE)). Installing and using the plugin now needs an active paid KumiQ subscription or another written agreement with KumiQ. A copy of the license is now in the plugin folder, so it is installed with the plugin. Versions 0.1.0 to 0.1.2 remain available under the MIT License. The plugin's behavior is unchanged.
+
 ## 0.1.2 (alpha)
 
 - Rewords the session-start reminder as facts instead of instructions, the same way the KumiQ server's guidance was reworded (KUM-83). It says when a task is covered by your company's standards, what a second call does when `unresolved_context` has entries, when standards are retrieved again, and that an unavailable or signed-out server is reported to the user. It is still advice only and blocks nothing.
