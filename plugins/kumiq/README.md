@@ -10,7 +10,7 @@
   - `get_standards`: the standards that apply to the kind of work, such as a bug fix, a config change or docs, plus your company's workflow stages.
   - `get_standard`: one standard in full.
   - `list_workflow_skills` and `get_workflow_skill`: your company's workflow skills for each stage of the work.
-  - `list_standard_companies` and `list_company_standards`: for KumiQ staff, to view companies' standards.
+  - `list_standard_companies` and `list_company_standards`: your company and its current standards, read-only. Company users see only their own company; KumiQ staff can choose any company.
 - **A session-start reminder** for Claude to retrieve KumiQ standards before changing files. It's advice only and blocks nothing.
 
 ## Requirements

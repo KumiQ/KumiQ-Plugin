@@ -1,12 +1,12 @@
 # Privacy
 
-This page describes what the KumiQ plugin for Claude Code (version 0.1.5, alpha) sends, and where it sends it. KumiQ's [privacy policy](https://www.kumiq.app/privacy) covers how KumiQ handles that data.
+This page describes what the KumiQ plugin for Claude Code (version 0.1.6, alpha) sends, and where it sends it. KumiQ's [privacy policy](https://www.kumiq.app/privacy) covers how KumiQ handles that data.
 
 ## What the plugin sends
 
 **Sign-in.** When you sign in, Claude Code runs a standard OAuth sign-in with KumiQ's identity provider (Amazon Cognito) in your browser. Claude Code stores the resulting tokens on your machine, in your system keychain (macOS) or its credentials file. It sends the access token to KumiQ with each tool call.
 
-**Tool calls.** When Claude calls a KumiQ tool, Claude Code sends the call to `https://mcp.kumiq.app`. The arguments are task types (such as `bug-fix` or `docs`), standard IDs, workflow skill IDs, workflow stages and revisions. KumiQ uses your sign-in to find your company and returns that company's standards and workflow skills.
+**Tool calls.** When Claude calls a KumiQ tool, Claude Code sends the call to `https://mcp.kumiq.app`. The arguments are task types (such as `bug-fix` or `docs`), standard IDs, workflow skill IDs, workflow stages, revisions, company IDs and repository names (as `owner/name`, such as `example-org/example-repo`). KumiQ uses your sign-in to find your company and returns that company's standards and workflow skills.
 
 **Network details.** Like any HTTPS request, these calls also reach KumiQ with your IP address and Claude Code's standard request headers.
 

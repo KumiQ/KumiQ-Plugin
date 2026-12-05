@@ -10,6 +10,7 @@
   - `get_standards`: the standards that apply to the kind of work (for example a bug fix, a config change or docs), plus guidance on which workflow to follow.
   - `get_standard`: one standard in full.
   - `list_workflow_skills` and `get_workflow_skill`: your company's workflow skills for each stage of the work (specification, planning, implementation, review).
+  - `list_standard_companies` and `list_company_standards`: your company and its current standards, read-only. Company users see only their own company; KumiQ staff can choose any company.
 - **A session-start reminder.** When a session starts, resumes, is cleared or is compacted, the plugin reminds Claude to retrieve KumiQ standards before changing files. The reminder is advice only and blocks nothing.
 
 The tools appear in Claude Code as `mcp__plugin_kumiq_kumiq__<tool>`.
