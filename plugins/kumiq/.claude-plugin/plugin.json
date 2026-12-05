@@ -1,7 +1,7 @@
 {
   "name": "kumiq",
   "displayName": "KumiQ",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Your company's KumiQ engineering standards and workflow skills in Claude Code. Alpha: requires a KumiQ account.",
   "author": {
     "name": "KumiQ",
@@ -9,7 +9,7 @@
   },
   "homepage": "https://www.kumiq.app",
   "repository": "https://github.com/KumiQ/KumiQ-Plugin",
-  "license": "MIT",
+  "license": "LicenseRef-KumiQ-Proprietary",
   "keywords": ["standards", "code-quality", "workflow", "mcp"],
   "documentationUrl": "https://github.com/KumiQ/KumiQ-Plugin#readme",
   "supportUrl": "https://github.com/KumiQ/KumiQ-Plugin/issues",

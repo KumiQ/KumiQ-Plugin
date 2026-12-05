@@ -17,6 +17,7 @@
 
 - Claude Code.
 - A KumiQ account that belongs to a company. No account yet? [Request access](https://www.kumiq.app/contact) and mention the Claude Code plugin.
+- An active paid KumiQ subscription or another written agreement with KumiQ, which the plugin's license requires to install and use it.
 
 ## Install
 
@@ -38,4 +39,4 @@ The plugin doesn't read your files and doesn't send your code, prompts or conver
 
 ## More
 
-Installation, updates, troubleshooting and alpha limitations are in the [full README](https://github.com/KumiQ/KumiQ-Plugin#readme). The plugin is MIT licensed.
+Installation, updates, troubleshooting and alpha limitations are in the [full README](https://github.com/KumiQ/KumiQ-Plugin#readme). The plugin is licensed under the KumiQ Proprietary License, in the `LICENSE` file installed with it ([latest version on GitHub](https://github.com/KumiQ/KumiQ-Plugin/blob/main/LICENSE)): installing and using it needs an active paid KumiQ subscription or another written agreement with KumiQ.

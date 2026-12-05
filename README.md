@@ -18,6 +18,7 @@ The tools appear in Claude Code as `mcp__plugin_kumiq_kumiq__<tool>`.
 
 - [Claude Code](https://code.claude.com/docs).
 - A KumiQ account that belongs to a company. An account without a company can sign in but can't connect. No account yet? [Request access](https://www.kumiq.app/contact) and mention the Claude Code plugin. We reply within 2 business days.
+- An active paid KumiQ subscription or another written agreement with KumiQ, which the plugin's [license](#license) requires to install and use it.
 
 ## Install
 
@@ -123,4 +124,4 @@ This repository contains configuration and documentation only. KumiQ's standards
 
 ## License
 
-[MIT](LICENSE)
+The plugin is licensed under the [KumiQ Proprietary License](LICENSE). Installing and using it needs an active paid KumiQ subscription or another written agreement with KumiQ. Versions 0.1.0 to 0.1.2 were released under the MIT License.
