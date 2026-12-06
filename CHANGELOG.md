@@ -2,6 +2,10 @@
 
 All notable changes to the KumiQ plugin are listed here. Versions follow [semantic versioning](https://semver.org).
 
+## 0.1.8 (alpha)
+
+- Removes the session-start reminder hook. Anthropic's plugin directory accepts command hooks only from verified organizations. The KumiQ server already gives Claude the same guidance when it connects: when standards cover a task, and when to retrieve them again. The plugin now contains only the KumiQ MCP server and runs nothing on your machine. The READMEs, PRIVACY.md and SECURITY.md are updated to match.
+
 ## 0.1.7 (alpha)
 
 - The plugin and marketplace descriptions, both READMEs and the session-start reminder now say "standards" instead of "engineering standards". The READMEs add that KumiQ brings your organization's standards and workflows to every department, starting with engineering.

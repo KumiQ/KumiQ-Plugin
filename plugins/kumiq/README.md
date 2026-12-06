@@ -13,7 +13,7 @@ KumiQ brings your organization's standards and workflows to every department, st
   - `get_standard`: one standard in full.
   - `list_workflow_skills` and `get_workflow_skill`: your company's workflow skills for each stage of the work.
   - `list_standard_companies` and `list_company_standards`: your company and its current standards, read-only. Company users see only their own company; KumiQ staff can choose any company.
-- **A session-start reminder** for Claude to retrieve KumiQ standards before changing files. It's advice only and blocks nothing.
+- **Guidance from the KumiQ server** that tells Claude when to retrieve your company's standards. It's advice only and blocks nothing.
 
 ## Requirements
 
@@ -37,7 +37,7 @@ The plugin uses Claude Code's built-in OAuth sign-in, so you don't need an API k
 
 ## Privacy and security
 
-The plugin doesn't read your files and doesn't send your code, prompts or conversation to KumiQ. Tool calls send only short values such as task types and skill IDs. The session-start reminder makes no network requests, and the plugin collects no usage metrics. See [PRIVACY.md](https://github.com/KumiQ/KumiQ-Plugin/blob/main/PRIVACY.md) and [SECURITY.md](https://github.com/KumiQ/KumiQ-Plugin/blob/main/SECURITY.md).
+The plugin doesn't read your files and doesn't send your code, prompts or conversation to KumiQ. Tool calls send only short values such as task types and skill IDs. The plugin runs no hooks or scripts on your machine and collects no usage metrics. See [PRIVACY.md](https://github.com/KumiQ/KumiQ-Plugin/blob/main/PRIVACY.md) and [SECURITY.md](https://github.com/KumiQ/KumiQ-Plugin/blob/main/SECURITY.md).
 
 ## More
 
