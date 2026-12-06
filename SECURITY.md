@@ -10,7 +10,7 @@ This covers the plugin in this repository and the KumiQ MCP server it connects t
 
 ## What this repository contains
 
-This repository contains configuration and documentation only: a plugin manifest, the MCP server's address and public OAuth client ID, and a hook that runs one `echo` command to print a fixed reminder. It contains no scripts and no secrets. The OAuth client ID is public by design: the client has no secret, and sign-in uses PKCE.
+This repository contains configuration and documentation only: a plugin manifest and the MCP server's address and public OAuth client ID. It contains no hooks, no scripts and no secrets. The OAuth client ID is public by design: the client has no secret, and sign-in uses PKCE.
 
 Your sign-in tokens are stored by Claude Code on your machine, never in this repository.
 

@@ -1,6 +1,6 @@
 # Privacy
 
-This page describes what the KumiQ plugin for Claude Code (version 0.1.7, alpha) sends, and where it sends it. KumiQ's [privacy policy](https://www.kumiq.app/privacy) covers how KumiQ handles that data.
+This page describes what the KumiQ plugin for Claude Code (version 0.1.8, alpha) sends, and where it sends it. KumiQ's [privacy policy](https://www.kumiq.app/privacy) covers how KumiQ handles that data.
 
 ## What the plugin sends
 
@@ -13,7 +13,7 @@ This page describes what the KumiQ plugin for Claude Code (version 0.1.7, alpha)
 ## What the plugin doesn't send
 
 - The plugin doesn't read your files, and it doesn't send your source code, prompts or conversation to KumiQ. The tools are designed to receive only the short values listed above. Claude chooses those values, so avoid asking it to put code or other sensitive text into KumiQ tool calls.
-- The session-start hook only prints a fixed reminder on your machine. It makes no network requests.
+- The plugin runs no hooks or scripts on your machine.
 - The plugin collects no usage metrics.
 
 ## Changes

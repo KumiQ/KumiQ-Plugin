@@ -13,7 +13,7 @@ KumiQ brings your organization's standards and workflows to every department, st
   - `get_standard`: one standard in full.
   - `list_workflow_skills` and `get_workflow_skill`: your company's workflow skills for each stage of the work (specification, planning, implementation, review).
   - `list_standard_companies` and `list_company_standards`: your company and its current standards, read-only. Company users see only their own company; KumiQ staff can choose any company.
-- **A session-start reminder.** When a session starts, resumes, is cleared or is compacted, the plugin reminds Claude to retrieve KumiQ standards before changing files. The reminder is advice only and blocks nothing.
+- **Guidance from the KumiQ server.** When the server connects, it tells Claude when to call `get_standards`: a task is covered by your company's standards only once they have been retrieved for it. The guidance is advice only and blocks nothing.
 
 The tools appear in Claude Code as `mcp__plugin_kumiq_kumiq__<tool>`.
 
@@ -75,7 +75,7 @@ Claude Code stores your sign-in in your system keychain (macOS) or its credentia
 
 ## Use
 
-Start working as usual. At the start of each session, Claude is reminded to call `get_standards` before changing files. You can also ask for it directly, for example:
+Start working as usual. The KumiQ server's guidance tells Claude to call `get_standards` for a task. You can also ask for it directly, for example:
 
 ```text
 Get the KumiQ standards for this bug fix before you start.
@@ -100,8 +100,8 @@ See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
 ## Alpha limitations
 
-- **No edit enforcement.** The alpha only reminds Claude to retrieve standards. It doesn't block edits made without them. Enforcement is planned for a later update.
-- **No usage metrics.** The alpha's hooks send no data. Metrics are planned for a later update, and [PRIVACY.md](PRIVACY.md) will be updated before they ship.
+- **No edit enforcement.** The alpha only advises Claude to retrieve standards. It doesn't block edits made without them. Enforcement is planned for a later update.
+- **No usage metrics.** The alpha sends no usage data. Metrics are planned for a later update, and [PRIVACY.md](PRIVACY.md) will be updated before they ship.
 - **Claude Code only.** Other AI coding agents aren't supported yet.
 
 ## Troubleshooting
