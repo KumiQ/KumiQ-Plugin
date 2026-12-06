@@ -1,6 +1,6 @@
 # Privacy
 
-This page describes what the KumiQ plugin for Claude Code (version 0.1.6, alpha) sends, and where it sends it. KumiQ's [privacy policy](https://www.kumiq.app/privacy) covers how KumiQ handles that data.
+This page describes what the KumiQ plugin for Claude Code (version 0.1.7, alpha) sends, and where it sends it. KumiQ's [privacy policy](https://www.kumiq.app/privacy) covers how KumiQ handles that data.
 
 ## What the plugin sends
 
