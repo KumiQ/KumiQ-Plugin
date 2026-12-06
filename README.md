@@ -13,6 +13,7 @@ KumiQ brings your organization's standards and workflows to every department, st
   - `get_standard`: one standard in full.
   - `list_workflow_skills` and `get_workflow_skill`: your company's workflow skills for each stage of the work (specification, planning, implementation, review).
   - `list_standard_companies` and `list_company_standards`: your company and its current standards, read-only. Company users see only their own company; KumiQ staff can choose any company.
+  - `report_review`: records the result of a finished code review in your company's KumiQ metrics: the verdict, the number of findings in each group and the standards the review checked. It's the only tool that writes data, and it never receives code or finding text. Your company's code-reviewer workflow skill asks Claude to call it once at the end of a review.
 - **Guidance from the KumiQ server.** When the server connects, it tells Claude when to call `get_standards`: a task is covered by your company's standards only once they have been retrieved for it. The guidance is advice only and blocks nothing.
 
 The tools appear in Claude Code as `mcp__plugin_kumiq_kumiq__<tool>`.
@@ -53,7 +54,7 @@ claude plugin install kumiq@kumiq
 
 Then run `/reload-plugins`, or start a new session.
 
-If KumiQ is also added as a connector in claude.ai, keep the plugin. You don't need to remove the connector: it has the same URL as the plugin's server, so Claude Code uses `plugin:kumiq:kumiq` and shows the connector in `/mcp` as hidden.
+If KumiQ is also added as a connector in claude.ai, sign in to the connector too, or remove it. While a claude.ai KumiQ connector is added but not signed in, Claude Code can use it instead of the plugin's server, and no KumiQ tools appear (see [Troubleshooting](#troubleshooting)).
 
 ## Sign in
 
@@ -101,7 +102,7 @@ See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 ## Alpha limitations
 
 - **No edit enforcement.** The alpha only advises Claude to retrieve standards. It doesn't block edits made without them. Enforcement is planned for a later update.
-- **No usage metrics.** The alpha sends no usage data. Metrics are planned for a later update, and [PRIVACY.md](PRIVACY.md) will be updated before they ship.
+- **Review metrics only.** The only usage data is the result of each finished code review, sent with the `report_review` tool. [PRIVACY.md](PRIVACY.md) describes exactly what it sends. The plugin itself collects no other usage data.
 - **Claude Code only.** Other AI coding agents aren't supported yet.
 
 ## Troubleshooting
@@ -114,8 +115,7 @@ See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 | Tools fail with 401 | Your sign-in is no longer valid. Sign in again from `/mcp`. |
 | The `plugin:kumiq:kumiq` server can't connect | Check your network connection to `https://mcp.kumiq.app`. Run `/mcp` to see the server's status. |
 | Tool names conflict or appear twice | Uninstall KumiQ's internal `kumiq` plugin. See [Install](#install). |
-| `/mcp` shows `claude.ai KumiQ` as hidden | This is expected when KumiQ is also added as a connector in claude.ai. The connector has the same URL as the plugin's server, so Claude Code uses `plugin:kumiq:kumiq` and hides the connector. Nothing to do. |
-| No KumiQ tools, and `/mcp` shows a claude.ai KumiQ connector (for example `claude.ai KumiQ`) instead of `plugin:kumiq:kumiq` | The plugin's server is turned off, so Claude Code uses the claude.ai connector instead, and while the connector isn't signed in, no KumiQ tools appear. Turn the plugin's server back on in `/plugin`, then restart Claude Code. |
+| No KumiQ tools, and the session uses a claude.ai KumiQ connector (for example `claude.ai KumiQ`, needing authentication) instead of `plugin:kumiq:kumiq` | KumiQ is also added as a connector in claude.ai and the connector isn't signed in. Claude Code can then use the connector instead of the plugin's server, even when `claude mcp list` shows `plugin:kumiq:kumiq` as connected. Sign in to the connector in claude.ai, or remove it, then restart Claude Code. If the plugin's server is turned off in `/plugin`, turn it back on too. |
 
 ## Feedback
 
