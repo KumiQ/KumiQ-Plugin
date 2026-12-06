@@ -2,7 +2,9 @@
 
 > **Alpha.** This plugin is in early testing. It needs a KumiQ account, and its behavior may change between versions. See [Alpha limitations](#alpha-limitations).
 
-[KumiQ](https://www.kumiq.app) keeps your company's engineering standards and workflows in one place. This plugin connects Claude Code to KumiQ, so Claude can look up the standards that apply to a task before it changes your code.
+[KumiQ](https://www.kumiq.app) keeps your company's standards and workflows in one place. This plugin connects Claude Code to KumiQ, so Claude can look up the standards that apply to a task before it changes your code.
+
+KumiQ brings your organization's standards and workflows to every department, starting with engineering.
 
 ## What the plugin provides
 
@@ -25,7 +27,7 @@ The tools appear in Claude Code as `mcp__plugin_kumiq_kumiq__<tool>`.
 
 If you use KumiQ's internal plugin, remove it and its marketplace first. Both use the name `kumiq` and provide the same tool names, so having both causes conflicts.
 
-Removing the marketplace also removes every other plugin you installed from it. Run `/plugin` first and check the **Installed** tab for other plugins from the `kumiq` marketplace. Then run:
+Removing the marketplace also removes every other plugin you installed from it. Run `/plugin` first and check the **Installed** tab for other plugins from the `kumiq` marketplace. If your `~/.claude/settings.json` lists the internal marketplace under `extraKnownMarketplaces`, delete its `kumiq` entry first. Otherwise adding this marketplace fails because its source doesn't match that entry. Then run:
 
 ```text
 /plugin uninstall kumiq@kumiq
@@ -50,6 +52,8 @@ claude plugin install kumiq@kumiq
 ```
 
 Then run `/reload-plugins`, or start a new session.
+
+If KumiQ is also added as a connector in claude.ai, keep the plugin. You don't need to remove the connector: it has the same URL as the plugin's server, so Claude Code uses `plugin:kumiq:kumiq` and shows the connector in `/mcp` as hidden.
 
 ## Sign in
 
@@ -110,7 +114,8 @@ See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 | Tools fail with 401 | Your sign-in is no longer valid. Sign in again from `/mcp`. |
 | The `plugin:kumiq:kumiq` server can't connect | Check your network connection to `https://mcp.kumiq.app`. Run `/mcp` to see the server's status. |
 | Tool names conflict or appear twice | Uninstall KumiQ's internal `kumiq` plugin. See [Install](#install). |
-| No KumiQ tools, and `/mcp` shows a claude.ai KumiQ connector (for example `claude.ai KumiQ`) instead of `plugin:kumiq:kumiq` | KumiQ was also added as a connector in claude.ai. Claude Code then uses that connector instead of the plugin's server, and while the connector isn't signed in, no KumiQ tools appear. In claude.ai, open **Settings → Connectors**, remove the KumiQ connector, then restart Claude Code. If your organization added the connector, ask your claude.ai admin to remove it. |
+| `/mcp` shows `claude.ai KumiQ` as hidden | This is expected when KumiQ is also added as a connector in claude.ai. The connector has the same URL as the plugin's server, so Claude Code uses `plugin:kumiq:kumiq` and hides the connector. Nothing to do. |
+| No KumiQ tools, and `/mcp` shows a claude.ai KumiQ connector (for example `claude.ai KumiQ`) instead of `plugin:kumiq:kumiq` | The plugin's server is turned off, so Claude Code uses the claude.ai connector instead, and while the connector isn't signed in, no KumiQ tools appear. Turn the plugin's server back on in `/plugin`, then restart Claude Code. |
 
 ## Feedback
 

@@ -2,14 +2,14 @@
   "name": "kumiq",
   "description": "KumiQ plugins for Claude Code.",
   "owner": {
-    "name": "KumiQ",
+    "name": "KumiQ ApS",
     "url": "https://www.kumiq.app"
   },
   "plugins": [
     {
       "name": "kumiq",
       "source": "./plugins/kumiq",
-      "description": "Your company's KumiQ engineering standards and workflow skills in Claude Code."
+      "description": "Your company's KumiQ standards and workflow skills in Claude Code."
     }
   ]
 }

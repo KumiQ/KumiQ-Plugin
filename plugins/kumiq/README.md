@@ -2,7 +2,9 @@
 
 > **Alpha.** This plugin is in early testing. It needs a KumiQ account, and its behavior may change between versions.
 
-[KumiQ](https://www.kumiq.app) keeps your company's engineering standards and workflows in one place. This plugin connects Claude Code to KumiQ, so Claude can look up the standards that apply to a task before it changes your code.
+[KumiQ](https://www.kumiq.app) keeps your company's standards and workflows in one place. This plugin connects Claude Code to KumiQ, so Claude can look up the standards that apply to a task before it changes your code.
+
+KumiQ brings your organization's standards and workflows to every department, starting with engineering.
 
 ## What it provides
 
@@ -27,7 +29,7 @@ In Claude Code 2.1.275 or later, run:
 /plugin install kumiq --marketplace KumiQ/KumiQ-Plugin
 ```
 
-Then run `/reload-plugins`, or start a new session. If you use KumiQ's internal plugin, remove it first: both use the name `kumiq`. The [full README](https://github.com/KumiQ/KumiQ-Plugin#install) has the steps and the install for older versions.
+Then run `/reload-plugins`, or start a new session. If you use KumiQ's internal plugin, remove it first: both use the name `kumiq`. If KumiQ is also added as a connector in claude.ai, keep the plugin. You don't need to remove the connector: Claude Code uses the plugin's server and hides the connector, because both have the same URL. The [full README](https://github.com/KumiQ/KumiQ-Plugin#install) has the steps and the install for older versions.
 
 ## Sign in
 
