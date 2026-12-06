@@ -5,7 +5,8 @@ All notable changes to the KumiQ plugin are listed here. Versions follow [semant
 ## 0.1.7 (alpha)
 
 - The plugin and marketplace descriptions, both READMEs and the session-start reminder now say "standards" instead of "engineering standards". The READMEs add that KumiQ brings your organization's standards and workflows to every department, starting with engineering.
-- The READMEs now say which to keep when KumiQ is also added as a claude.ai connector: keep the plugin and remove the connector.
+- The READMEs now say which to keep when KumiQ is also added as a claude.ai connector: keep the plugin. Claude Code uses the plugin's server and hides the connector, which has the same URL, so the connector doesn't need removing. The troubleshooting section no longer says the connector replaces the plugin's server: that happens only when the plugin's server is turned off.
+- The README's install steps now say to delete the internal marketplace's `extraKnownMarketplaces` entry from `~/.claude/settings.json`, which otherwise makes adding this marketplace fail.
 - The plugin author and marketplace owner are now "KumiQ ApS", the copyright holder named in the LICENSE.
 - The reminder's wording changes as above; otherwise the plugin's behavior is unchanged.
 

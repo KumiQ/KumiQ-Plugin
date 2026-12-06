@@ -29,7 +29,7 @@ In Claude Code 2.1.275 or later, run:
 /plugin install kumiq --marketplace KumiQ/KumiQ-Plugin
 ```
 
-Then run `/reload-plugins`, or start a new session. If you use KumiQ's internal plugin, remove it first: both use the name `kumiq`. If KumiQ is also added as a connector in claude.ai, keep the plugin and remove the connector (claude.ai **Settings → Connectors**; ask your claude.ai admin if your organization added it), because Claude Code otherwise uses the connector instead of the plugin's server. The [full README](https://github.com/KumiQ/KumiQ-Plugin#install) has the steps and the install for older versions.
+Then run `/reload-plugins`, or start a new session. If you use KumiQ's internal plugin, remove it first: both use the name `kumiq`. If KumiQ is also added as a connector in claude.ai, keep the plugin. You don't need to remove the connector: Claude Code uses the plugin's server and hides the connector, because both have the same URL. The [full README](https://github.com/KumiQ/KumiQ-Plugin#install) has the steps and the install for older versions.
 
 ## Sign in
 
