@@ -2,6 +2,12 @@
 
 All notable changes to the KumiQ plugin are listed here. Versions follow [semantic versioning](https://semver.org).
 
+## 0.1.9 (alpha)
+
+- The READMEs and PRIVACY.md now describe `report_review`, the seventh KumiQ tool, which the KumiQ server added on 2026-12-06. At the end of a code review, your company's code-reviewer workflow skill asks Claude to call it once with the verdict, the number of findings in each group and the IDs and versions of the standards the review checked. It never receives code or finding text. PRIVACY.md describes what is stored, the 90-day retention and the daily limits, and no longer says the plugin collects no usage metrics.
+- Corrects the advice about a claude.ai KumiQ connector added in v0.1.7. While the connector is added but not signed in, Claude Code can use it instead of the plugin's server, and no KumiQ tools appear. The READMEs now say to sign in to the connector or remove it.
+- The plugin's behavior is unchanged.
+
 ## 0.1.8 (alpha)
 
 - Removes the session-start reminder hook. Anthropic's plugin directory accepts command hooks only from verified organizations. The KumiQ server already gives Claude the same guidance when it connects: when standards cover a task, and when to retrieve them again. The plugin now contains only the KumiQ MCP server and runs nothing on your machine. The READMEs, PRIVACY.md and SECURITY.md are updated to match.

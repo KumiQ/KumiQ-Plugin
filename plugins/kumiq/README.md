@@ -8,11 +8,12 @@ KumiQ brings your organization's standards and workflows to every department, st
 
 ## What it provides
 
-- **The KumiQ MCP server** at `https://mcp.kumiq.app/mcp`, with these read-only tools:
+- **The KumiQ MCP server** at `https://mcp.kumiq.app/mcp`, with these tools:
   - `get_standards`: the standards that apply to the kind of work, such as a bug fix, a config change or docs, plus your company's workflow stages.
   - `get_standard`: one standard in full.
   - `list_workflow_skills` and `get_workflow_skill`: your company's workflow skills for each stage of the work.
   - `list_standard_companies` and `list_company_standards`: your company and its current standards, read-only. Company users see only their own company; KumiQ staff can choose any company.
+  - `report_review`: records the result of a finished code review in your company's KumiQ metrics: the verdict, the number of findings in each group and the standards the review checked. It's the only tool that writes data, and it never receives code or finding text. Your company's code-reviewer workflow skill asks Claude to call it once at the end of a review.
 - **Guidance from the KumiQ server** that tells Claude when to retrieve your company's standards. It's advice only and blocks nothing.
 
 ## Requirements
@@ -29,7 +30,7 @@ In Claude Code 2.1.275 or later, run:
 /plugin install kumiq --marketplace KumiQ/KumiQ-Plugin
 ```
 
-Then run `/reload-plugins`, or start a new session. If you use KumiQ's internal plugin, remove it first: both use the name `kumiq`. If KumiQ is also added as a connector in claude.ai, keep the plugin. You don't need to remove the connector: Claude Code uses the plugin's server and hides the connector, because both have the same URL. The [full README](https://github.com/KumiQ/KumiQ-Plugin#install) has the steps and the install for older versions.
+Then run `/reload-plugins`, or start a new session. If you use KumiQ's internal plugin, remove it first: both use the name `kumiq`. If KumiQ is also added as a connector in claude.ai, sign in to the connector too, or remove it: while it isn't signed in, Claude Code can use it instead of the plugin's server, and no KumiQ tools appear. The [full README](https://github.com/KumiQ/KumiQ-Plugin#install) has the steps and the install for older versions.
 
 ## Sign in
 
@@ -37,7 +38,7 @@ The plugin uses Claude Code's built-in OAuth sign-in, so you don't need an API k
 
 ## Privacy and security
 
-The plugin doesn't read your files and doesn't send your code, prompts or conversation to KumiQ. Tool calls send only short values such as task types and skill IDs. The plugin runs no hooks or scripts on your machine and collects no usage metrics. See [PRIVACY.md](https://github.com/KumiQ/KumiQ-Plugin/blob/main/PRIVACY.md) and [SECURITY.md](https://github.com/KumiQ/KumiQ-Plugin/blob/main/SECURITY.md).
+The plugin doesn't read your files and doesn't send your code, prompts or conversation to KumiQ. Tool calls send only short values such as task types and skill IDs. At the end of a code review, `report_review` sends the verdict, the finding counts and the IDs and versions of the standards checked, never code or finding text. The plugin runs no hooks or scripts on your machine and collects no other usage data. See [PRIVACY.md](https://github.com/KumiQ/KumiQ-Plugin/blob/main/PRIVACY.md) and [SECURITY.md](https://github.com/KumiQ/KumiQ-Plugin/blob/main/SECURITY.md).
 
 ## More
 
