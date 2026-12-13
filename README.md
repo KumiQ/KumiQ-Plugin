@@ -151,7 +151,7 @@ For KumiQ team members only. The published plugin always connects to production 
    claude --plugin-dir /tmp/kumiq-stage
    ```
 
-5. Run `/mcp`, select the stage server and sign in with your stage KumiQ account. Port 19271 must be free, as for [Sign in](#sign-in).
+5. Run `/mcp`, select the stage server and sign in with your stage KumiQ account. Port 19271 must be free, as for [Sign in](#sign-in). If your browser is already signed in to stage, sign-in reuses that user without asking, and signing out of KumiQ doesn't end that browser session. To sign in as a different user, first delete the browser's cookies for `kumiq-stage.auth.eu-central-1.amazoncognito.com`, or use a browser profile or private window with no stage session.
 
 If the production plugin is also installed, its server loads in the same session with the same tools, and Claude can call either one. Disable it before the test with `claude plugin disable kumiq@kumiq`, and turn it back on afterwards with `claude plugin enable kumiq@kumiq`. To stop testing, start Claude Code without `--plugin-dir` and delete `/tmp/kumiq-stage`.
 
