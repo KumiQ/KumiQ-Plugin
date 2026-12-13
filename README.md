@@ -117,6 +117,44 @@ See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 | Tool names conflict or appear twice | Uninstall KumiQ's internal `kumiq` plugin. See [Install](#install). |
 | No KumiQ tools, and the session uses a claude.ai KumiQ connector (for example `claude.ai KumiQ`, needing authentication) instead of `plugin:kumiq:kumiq` | KumiQ is also added as a connector in claude.ai and the connector isn't signed in. Claude Code can then use the connector instead of the plugin's server, even when `claude mcp list` shows `plugin:kumiq:kumiq` as connected. Sign in to the connector in claude.ai, or remove it, then restart Claude Code. If the plugin's server is turned off in `/plugin`, turn it back on too. |
 
+## Testing against stage
+
+For KumiQ team members only. The published plugin always connects to production (`https://mcp.kumiq.app/mcp`). To try a change on KumiQ's stage environment first, load a local copy of the plugin that points at stage. Nothing in this repository changes, and you commit nothing.
+
+1. Copy the plugin folder out of a clone of this repository:
+
+   ```bash
+   cp -R plugins/kumiq /tmp/kumiq-stage
+   ```
+
+2. In `/tmp/kumiq-stage/.mcp.json`, set the stage URL and the stage Claude Code client ID. Keep `callbackPort` at 19271. The client ID is public, not a secret.
+
+   ```json
+   {
+     "mcpServers": {
+       "kumiq": {
+         "type": "http",
+         "url": "https://stage-mcp.kumiq.app/mcp",
+         "oauth": {
+           "clientId": "40ds94r5h11voj8ljl6vgri7eg",
+           "callbackPort": 19271
+         }
+       }
+     }
+   }
+   ```
+
+3. Optional: in `/tmp/kumiq-stage/.claude-plugin/plugin.json`, change `"name"` to `"kumiq-stage"`. The server then shows in `/mcp` as `plugin:kumiq-stage:kumiq`, so you can tell it apart from the installed production plugin.
+4. Start Claude Code with the copy:
+
+   ```bash
+   claude --plugin-dir /tmp/kumiq-stage
+   ```
+
+5. Run `/mcp`, select the stage server and sign in with your stage KumiQ account. Port 19271 must be free, as for [Sign in](#sign-in).
+
+If the production plugin is also installed, its server loads in the same session with the same tools, and Claude can call either one. Disable it before the test with `claude plugin disable kumiq@kumiq`, and turn it back on afterwards with `claude plugin enable kumiq@kumiq`. To stop testing, start Claude Code without `--plugin-dir` and delete `/tmp/kumiq-stage`.
+
 ## Feedback
 
 This is an alpha, and we want to hear what works and what doesn't. [Open an issue](https://github.com/KumiQ/KumiQ-Plugin/issues) for bugs, confusing steps or ideas. Issues are public, so don't include your company's standards, code or anything confidential. Report security problems privately, as described in [SECURITY.md](SECURITY.md).
