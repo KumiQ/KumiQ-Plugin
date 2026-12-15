@@ -26,6 +26,11 @@ The tools appear in Claude Code as `mcp__plugin_kumiq_kumiq__<tool>`.
 
 ## Install
 
+KumiQ is listed in Claude's directory:
+
+- **The plugin:** [KumiQ in Claude's directory](https://claude.ai/customize/plugins/id/f909ea48-14b4-4ce2-b481-054e4617a0ae%40anthropic-plugin-directory). Add it from there, or install it from this repository's marketplace as described below. Install it from one source only, not both.
+- **The connector**, for claude.ai and Claude Desktop: [KumiQ connector](https://claude.ai/directory/connectors/kumiq-app). It connects to the same KumiQ server, `https://mcp.kumiq.app/mcp`.
+
 If you use KumiQ's internal plugin, remove it and its marketplace first. Both use the name `kumiq` and provide the same tool names, so having both causes conflicts.
 
 Removing the marketplace also removes every other plugin you installed from it. Run `/plugin` first and check the **Installed** tab for other plugins from the `kumiq` marketplace. If your `~/.claude/settings.json` lists the internal marketplace under `extraKnownMarketplaces`, delete its `kumiq` entry first. Otherwise adding this marketplace fails because its source doesn't match that entry. Then run:
@@ -35,7 +40,7 @@ Removing the marketplace also removes every other plugin you installed from it. 
 /plugin marketplace remove kumiq
 ```
 
-In a Claude Code session, add this marketplace and install the plugin:
+To install from this repository's marketplace, add it in a Claude Code session and install the plugin:
 
 ```text
 /plugin marketplace add KumiQ/KumiQ-Plugin
@@ -84,6 +89,8 @@ Get the KumiQ standards for this bug fix before you start.
 
 ## Update
 
+If you added the plugin from Claude's directory, the directory delivers new versions to you, and you don't need the steps below. They're for the install from this repository's marketplace.
+
 Claude Code doesn't auto-update third-party marketplaces by default. To get a new version:
 
 - In a session, run `/plugin`, open the **Marketplaces** tab, select `kumiq` and choose **Update marketplace**. Or turn on auto-update for it there.
@@ -114,7 +121,7 @@ See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 | Sign-in fails with a port or redirect error | Free port 19271 (see [Sign in](#sign-in)), then try again. |
 | Tools fail with 401 | Your sign-in is no longer valid. Sign in again from `/mcp`. |
 | The `plugin:kumiq:kumiq` server can't connect | Check your network connection to `https://mcp.kumiq.app`. Run `/mcp` to see the server's status. |
-| Tool names conflict or appear twice | Uninstall KumiQ's internal `kumiq` plugin. See [Install](#install). |
+| Tool names conflict or appear twice | Uninstall KumiQ's internal `kumiq` plugin. If you installed this plugin both from Claude's directory and from this repository's marketplace, uninstall one of them. See [Install](#install). |
 | No KumiQ tools, and the session uses a claude.ai KumiQ connector (for example `claude.ai KumiQ`, needing authentication) instead of `plugin:kumiq:kumiq` | KumiQ is also added as a connector in claude.ai and the connector isn't signed in. Claude Code can then use the connector instead of the plugin's server, even when `claude mcp list` shows `plugin:kumiq:kumiq` as connected. Sign in to the connector in claude.ai, or remove it, then restart Claude Code. If the plugin's server is turned off in `/plugin`, turn it back on too. |
 
 ## Feedback
