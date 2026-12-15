@@ -32,6 +32,8 @@ In Claude Code 2.1.275 or later, run:
 
 Then run `/reload-plugins`, or start a new session. If you use KumiQ's internal plugin, remove it first: both use the name `kumiq`. If KumiQ is also added as a connector in claude.ai, sign in to the connector too, or remove it: while it isn't signed in, Claude Code can use it instead of the plugin's server, and no KumiQ tools appear. The [full README](https://github.com/KumiQ/KumiQ-Plugin#install) has the steps and the install for older versions.
 
+KumiQ is also listed in Claude's directory, as [this plugin](https://claude.ai/customize/plugins/id/f909ea48-14b4-4ce2-b481-054e4617a0ae%40anthropic-plugin-directory) and as a [connector](https://claude.ai/directory/connectors/kumiq-app) for claude.ai and Claude Desktop that uses the same KumiQ server. Install the plugin from one source only, the directory or the marketplace above, not both.
+
 ## Sign in
 
 The plugin uses Claude Code's built-in OAuth sign-in, so you don't need an API key. Run `/mcp`, select `plugin:kumiq:kumiq` and choose to authenticate, then sign in to KumiQ in your browser. Port 19271 must be free while you sign in.

@@ -2,6 +2,12 @@
 
 All notable changes to the KumiQ plugin are listed here. Versions follow [semantic versioning](https://semver.org).
 
+## 0.1.10 (alpha)
+
+- KumiQ is now listed in Claude's directory. Both READMEs link the plugin's directory listing and the KumiQ connector listing for claude.ai and Claude Desktop, and say to install the plugin from one source only: the directory or this repository's marketplace.
+- The README's update steps now say they're for the marketplace install, because the directory delivers new versions itself. The troubleshooting row for duplicate tools also covers a plugin installed from both sources.
+- The plugin's behavior is unchanged.
+
 ## 0.1.9 (alpha)
 
 - The READMEs and PRIVACY.md now describe `report_review`, the seventh KumiQ tool, which the KumiQ server added on 2026-12-06. At the end of a code review, your company's code-reviewer workflow skill asks Claude to call it once with the verdict, the number of findings in each group and the IDs and versions of the standards the review checked. It never receives code or finding text. PRIVACY.md describes what is stored, the 90-day retention and the daily limits, and no longer says the plugin collects no usage metrics.
