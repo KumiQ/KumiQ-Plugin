@@ -8,7 +8,7 @@ This page describes what the KumiQ plugin for Claude Code (version 0.1.10, alpha
 
 **Tool calls.** When Claude calls a KumiQ tool, Claude Code sends the call to `https://mcp.kumiq.app`. The arguments are task types (such as `bug-fix` or `docs`), standard IDs, workflow skill IDs, workflow IDs, workflow stages, revisions, company IDs and repository names (as `owner/name`, such as `example-org/example-repo`). KumiQ uses your sign-in to find your company and the domains (engineering, marketing, finance or HR) KumiQ assigned to your account, and returns that company's standards and workflow skills for those domains.
 
-**Review results.** At the end of a code review, your company's code-reviewer workflow skill asks Claude to call `report_review` once. That call sends:
+**Review results.** At the end of a review, the review skill (`code-reviewer` for engineering, `work-reviewer` by default for marketing, finance and HR) asks Claude to call `report_review` once. That call sends:
 
 - the verdict: `approve`, `request_changes` or `needs_human`;
 - the number of findings in each group: must fix, should fix and nice to have;
