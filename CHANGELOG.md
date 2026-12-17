@@ -5,7 +5,8 @@ All notable changes to the KumiQ plugin are listed here. Versions follow [semant
 ## 0.1.10 (alpha)
 
 - The READMEs describe domains. KumiQ now groups standards and workflows by domain (engineering, marketing, finance and HR) and returns only those of the domains assigned to your account. A company can have several workflows, and Claude picks the one whose description fits the task. Marketing, finance and HR workflows need only an implementation stage.
-- The troubleshooting table explains `NO_DOMAIN_ASSIGNED`: the account has no domain yet, and a company admin can add one.
+- The troubleshooting table explains `NO_DOMAIN_ASSIGNED`: the account has no domain yet, and KumiQ adds one on request.
+- PRIVACY.md now lists the optional workflow ID among the tool arguments.
 - Adds the marketing, finance and hr keywords. The plugin's behavior is unchanged.
 
 ## 0.1.9 (alpha)

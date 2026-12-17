@@ -12,10 +12,11 @@ KumiQ brings your organization's standards and workflows to every department, st
   - `get_standards`: the standards that apply to the kind of work, such as a bug fix, a config change or docs, plus your company's workflow stages.
   - `get_standard`: one standard in full.
   - `list_workflow_skills` and `get_workflow_skill`: your company's workflow skills for each stage of the work. Several workflows can apply (for example engineering and marketing); Claude picks the one whose description fits the task.
-  - Standards and workflows cover only the domains (engineering, marketing, finance, HR) assigned to your account.
   - `list_standard_companies` and `list_company_standards`: your company and its current standards, read-only. Company users see only their own company; KumiQ staff can choose any company.
   - `report_review`: records the result of a finished code review in your company's KumiQ metrics: the verdict, the number of findings in each group and the standards the review checked. It's the only tool that writes data, and it never receives code or finding text. Your company's code-reviewer workflow skill asks Claude to call it once at the end of a review.
 - **Guidance from the KumiQ server** that tells Claude when to retrieve your company's standards. It's advice only and blocks nothing.
+
+Standards and workflows cover only the domains (engineering, marketing, finance, HR) KumiQ assigned to your account.
 
 ## Requirements
 
