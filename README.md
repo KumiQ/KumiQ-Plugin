@@ -12,7 +12,7 @@ KumiQ brings your organization's standards and workflows to every department, st
   - `get_standards`: the standards that apply to the kind of work (for example a bug fix, a config change or docs), plus guidance on which workflow to follow.
   - `get_standard`: one standard in full.
   - `list_workflow_skills` and `get_workflow_skill`: your company's workflow skills for each stage of the work. Engineering workflows have specification, planning, implementation and review stages; marketing, finance and HR workflows need only an implementation stage. When several workflows apply, Claude picks the one whose description fits the task.
-  - `list_standard_companies` and `list_company_standards`: your company and its current standards, read-only. Company users see only their own company; KumiQ staff can choose any company.
+  - `list_standard_companies` and `list_company_standards`: your company and its current standards, read-only. Company users see only their own company and the standards of their domains; KumiQ staff can choose any company.
   - `report_review`: records the result of a finished code review in your company's KumiQ metrics: the verdict, the number of findings in each group and the standards the review checked. It's the only tool that writes data, and it never receives code or finding text. Your company's code-reviewer workflow skill asks Claude to call it once at the end of a review.
 - **Guidance from the KumiQ server.** When the server connects, it tells Claude when to call `get_standards`: a task is covered by your company's standards only once they have been retrieved for it. The guidance is advice only and blocks nothing.
 
@@ -23,7 +23,7 @@ The tools appear in Claude Code as `mcp__plugin_kumiq_kumiq__<tool>`.
 ## Requirements
 
 - [Claude Code](https://code.claude.com/docs).
-- A KumiQ account that belongs to a company. An account without a company can sign in but can't connect. The account also needs at least one KumiQ domain (engineering, marketing, finance or HR); KumiQ assigns domains, and without one every tool returns `NO_DOMAIN_ASSIGNED`. No account yet? [Request access](https://www.kumiq.app/contact) and mention the Claude Code plugin. We reply within 2 business days.
+- A KumiQ account that belongs to a company. An account without a company can sign in but can't connect. The account also needs at least one KumiQ domain (engineering, marketing, finance or HR); KumiQ assigns domains, and without one the standards and workflow tools return `NO_DOMAIN_ASSIGNED`. No account yet? [Request access](https://www.kumiq.app/contact) and mention the Claude Code plugin. We reply within 2 business days.
 - Access that KumiQ has granted to that account, on a paid subscription or a free trial, alpha, beta or pilot program, or under another written agreement with KumiQ, and use under the terms KumiQ provides for it. The plugin's [license](#license) requires it to install and use the plugin.
 
 ## Install
