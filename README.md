@@ -2,7 +2,9 @@
 
 > **Alpha.** This plugin is in early testing. It needs a KumiQ account, and its behavior may change between versions. See [Alpha limitations](#alpha-limitations).
 
-[KumiQ](https://www.kumiq.app) keeps your company's standards and workflows in one place. This plugin connects Claude Code to KumiQ, so Claude can look up the standards that apply to a task before it changes your code.
+[KumiQ](https://www.kumiq.app) keeps your company's standards and workflows in one place. This plugin connects Claude Code to KumiQ, so Claude can look up the standards and workflows that apply to a task before it starts: changing code, writing a campaign brief, preparing a budget or drafting a people policy.
+
+KumiQ provides engineering standards. For marketing, finance and HR, KumiQ provides two baseline standards (keeping credentials out of shared work, and sharing personal or confidential information only with its intended audience), the task types and a default workflow with a review stage; your company adds its other standards and skills in the KumiQ dashboard.
 
 KumiQ brings your organization's standards and workflows to every department, starting with engineering.
 
@@ -11,17 +13,19 @@ KumiQ brings your organization's standards and workflows to every department, st
 - **The KumiQ MCP server.** Claude can call these tools:
   - `get_standards`: the standards that apply to the kind of work (for example a bug fix, a config change or docs), plus guidance on which workflow to follow.
   - `get_standard`: one standard in full.
-  - `list_workflow_skills` and `get_workflow_skill`: your company's workflow skills for each stage of the work (specification, planning, implementation, review).
-  - `list_standard_companies` and `list_company_standards`: your company and its current standards, read-only. Company users see only their own company; KumiQ staff can choose any company.
-  - `report_review`: records the result of a finished code review in your company's KumiQ metrics: the verdict, the number of findings in each group and the standards the review checked. It's the only tool that writes data, and it never receives code or finding text. Your company's code-reviewer workflow skill asks Claude to call it once at the end of a review.
+  - `list_workflow_skills` and `get_workflow_skill`: your company's workflow skills for each stage of the work. Engineering workflows have specification, planning, implementation and review stages. Marketing, finance and HR get a default workflow with two stages: implementation, which has no KumiQ skills, so your company adds its own; and review, where KumiQ's `work-reviewer` skill by default checks the finished work against the requirements and your company's standards. When several workflows apply, Claude picks the one whose description fits the task.
+  - `list_standard_companies` and `list_company_standards`: your company and its current standards, read-only. Company users see only their own company and the standards of their domains; KumiQ staff can choose any company.
+  - `report_review`: records the result of a finished review in your company's KumiQ metrics: the verdict, the number of findings in each group and the standards the review checked. It's the only tool that writes data, and it never receives code, the reviewed work or finding text. The review skill (`code-reviewer` for engineering, `work-reviewer` by default for marketing, finance and HR) asks Claude to call it once at the end of a review, so every domain's review results appear in the KumiQ dashboard the same way.
 - **Guidance from the KumiQ server.** When the server connects, it tells Claude when to call `get_standards`: a task is covered by your company's standards only once they have been retrieved for it. The guidance is advice only and blocks nothing.
+
+Standards and workflows are grouped by domain: engineering, marketing, finance and HR. You get only those of the domains KumiQ assigned to your account, so a marketing user doesn't receive engineering standards.
 
 The tools appear in Claude Code as `mcp__plugin_kumiq_kumiq__<tool>`.
 
 ## Requirements
 
 - [Claude Code](https://code.claude.com/docs).
-- A KumiQ account that belongs to a company. An account without a company can sign in but can't connect. No account yet? [Request access](https://www.kumiq.app/contact) and mention the Claude Code plugin. We reply within 2 business days.
+- A KumiQ account that belongs to a company. An account without a company can sign in but can't connect. KumiQ assigns domains (engineering, marketing, finance or HR); an account without one gets engineering. No account yet? [Request access](https://www.kumiq.app/contact) and mention the Claude Code plugin. We reply within 2 business days.
 - Access that KumiQ has granted to that account, on a paid subscription or a free trial, alpha, beta or pilot program, or under another written agreement with KumiQ, and use under the terms KumiQ provides for it. The plugin's [license](#license) requires it to install and use the plugin.
 
 ## Install
@@ -82,6 +86,12 @@ Start working as usual. The KumiQ server's guidance tells Claude to call `get_st
 Get the KumiQ standards for this bug fix before you start.
 ```
 
+```text
+Get the KumiQ standards and workflow for this product launch campaign before you draft it.
+```
+
+For a campaign, KumiQ returns its two baseline standards for marketing plus the marketing standards and skills your company added in the KumiQ dashboard. When the draft is done, the default review stage checks it against the requirements and those standards.
+
 ## Update
 
 Claude Code doesn't auto-update third-party marketplaces by default. To get a new version:
@@ -102,7 +112,7 @@ See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 ## Alpha limitations
 
 - **No edit enforcement.** The alpha only advises Claude to retrieve standards. It doesn't block edits made without them. Enforcement is planned for a later update.
-- **Review metrics only.** The only usage data is the result of each finished code review, sent with the `report_review` tool. [PRIVACY.md](PRIVACY.md) describes exactly what it sends. The plugin itself collects no other usage data.
+- **Review metrics only.** The only usage data is the result of each finished review, sent with the `report_review` tool. [PRIVACY.md](PRIVACY.md) describes exactly what it sends. The plugin itself collects no other usage data.
 - **Claude Code only.** Other AI coding agents aren't supported yet.
 
 ## Troubleshooting
@@ -112,6 +122,7 @@ See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 | `plugin:kumiq:kumiq` shows as needing authentication in `/mcp` | Your sign-in is missing or expired. Sign in again from `/mcp`. If it still needs authentication right after sign-in succeeds, see the next row. |
 | Sign-in succeeds, but the server immediately needs authentication again | Your KumiQ account isn't linked to a company yet, so KumiQ refuses the connection. Signing in again won't help. [Contact KumiQ](https://www.kumiq.app/contact) to have your account linked. |
 | Sign-in fails with a port or redirect error | Free port 19271 (see [Sign in](#sign-in)), then try again. |
+| You get engineering standards for marketing, finance or HR work | Your account isn't in that KumiQ domain yet, and an account without a domain gets engineering. [Contact KumiQ](https://www.kumiq.app/contact) to have it added to the domain. The change applies when your sign-in next refreshes, or right away after `claude mcp login plugin:kumiq:kumiq`. |
 | Tools fail with 401 | Your sign-in is no longer valid. Sign in again from `/mcp`. |
 | The `plugin:kumiq:kumiq` server can't connect | Check your network connection to `https://mcp.kumiq.app`. Run `/mcp` to see the server's status. |
 | Tool names conflict or appear twice | Uninstall KumiQ's internal `kumiq` plugin. See [Install](#install). |

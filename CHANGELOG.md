@@ -2,6 +2,17 @@
 
 All notable changes to the KumiQ plugin are listed here. Versions follow [semantic versioning](https://semver.org).
 
+## 0.1.10 (alpha)
+
+- The READMEs describe domains. KumiQ now groups standards and workflows by domain (engineering, marketing, finance and HR) and returns only those of the domains assigned to your account. A company can have several workflows, and Claude picks the one whose description fits the task. Marketing, finance and HR get a default workflow with an implementation stage, where your company adds its own skills, and a review stage, where KumiQ's new `work-reviewer` skill by default checks the finished work against the requirements and your company's standards and records the result with `report_review`, so the results appear in the KumiQ dashboard the same way code reviews do.
+- The intro and the campaign example say that for marketing, finance and HR KumiQ provides two baseline standards (credentials and personal or confidential information) and your company adds its other standards and skills in the KumiQ dashboard.
+- The READMEs and PRIVACY.md describe `report_review` as recording the result of a review, not only a code review.
+- The troubleshooting table explains what to do when you get engineering standards for other work: the account isn't in that domain yet, and KumiQ adds it on request.
+- PRIVACY.md now lists the optional workflow ID among the tool arguments and says KumiQ reads the account's domains from the sign-in.
+- `list_company_standards` also shows only the standards of your domains (KumiQ server change).
+- Requirements say KumiQ assigns domains and an account without one gets engineering; the intro and examples cover work beyond code; troubleshooting says a new domain takes effect when your sign-in next refreshes, without naming a fixed time.
+- Adds the marketing, finance and hr keywords. The plugin's behavior is unchanged.
+
 ## 0.1.9 (alpha)
 
 - The READMEs and PRIVACY.md now describe `report_review`, the seventh KumiQ tool, which the KumiQ server added on 2026-12-06. At the end of a code review, your company's code-reviewer workflow skill asks Claude to call it once with the verdict, the number of findings in each group and the IDs and versions of the standards the review checked. It never receives code or finding text. PRIVACY.md describes what is stored, the 90-day retention and the daily limits, and no longer says the plugin collects no usage metrics.
