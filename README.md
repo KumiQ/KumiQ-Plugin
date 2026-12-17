@@ -2,7 +2,7 @@
 
 > **Alpha.** This plugin is in early testing. It needs a KumiQ account, and its behavior may change between versions. See [Alpha limitations](#alpha-limitations).
 
-[KumiQ](https://www.kumiq.app) keeps your company's standards and workflows in one place. This plugin connects Claude Code to KumiQ, so Claude can look up the standards that apply to a task before it changes your code.
+[KumiQ](https://www.kumiq.app) keeps your company's standards and workflows in one place. This plugin connects Claude Code to KumiQ, so Claude can look up the standards and workflows that apply to a task before it starts: changing code, writing a campaign brief, preparing a budget or drafting a people policy.
 
 KumiQ brings your organization's standards and workflows to every department, starting with engineering.
 
@@ -23,7 +23,7 @@ The tools appear in Claude Code as `mcp__plugin_kumiq_kumiq__<tool>`.
 ## Requirements
 
 - [Claude Code](https://code.claude.com/docs).
-- A KumiQ account that belongs to a company. An account without a company can sign in but can't connect. No account yet? [Request access](https://www.kumiq.app/contact) and mention the Claude Code plugin. We reply within 2 business days.
+- A KumiQ account that belongs to a company. An account without a company can sign in but can't connect. The account also needs at least one KumiQ domain (engineering, marketing, finance or HR); KumiQ assigns domains, and without one every tool returns `NO_DOMAIN_ASSIGNED`. No account yet? [Request access](https://www.kumiq.app/contact) and mention the Claude Code plugin. We reply within 2 business days.
 - Access that KumiQ has granted to that account, on a paid subscription or a free trial, alpha, beta or pilot program, or under another written agreement with KumiQ, and use under the terms KumiQ provides for it. The plugin's [license](#license) requires it to install and use the plugin.
 
 ## Install
@@ -84,6 +84,10 @@ Start working as usual. The KumiQ server's guidance tells Claude to call `get_st
 Get the KumiQ standards for this bug fix before you start.
 ```
 
+```text
+Get the KumiQ standards and workflow for this product launch campaign before you draft it.
+```
+
 ## Update
 
 Claude Code doesn't auto-update third-party marketplaces by default. To get a new version:
@@ -114,7 +118,7 @@ See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 | `plugin:kumiq:kumiq` shows as needing authentication in `/mcp` | Your sign-in is missing or expired. Sign in again from `/mcp`. If it still needs authentication right after sign-in succeeds, see the next row. |
 | Sign-in succeeds, but the server immediately needs authentication again | Your KumiQ account isn't linked to a company yet, so KumiQ refuses the connection. Signing in again won't help. [Contact KumiQ](https://www.kumiq.app/contact) to have your account linked. |
 | Sign-in fails with a port or redirect error | Free port 19271 (see [Sign in](#sign-in)), then try again. |
-| Tools fail with `NO_DOMAIN_ASSIGNED` | Your account isn't in any KumiQ domain yet, so no standards or workflows apply to it. [Contact KumiQ](https://www.kumiq.app/contact) to have it added to a domain (for example marketing or engineering), then sign in again from `/mcp`. |
+| Tools fail with `NO_DOMAIN_ASSIGNED` | Your account isn't in any KumiQ domain yet, so no standards or workflows apply to it. [Contact KumiQ](https://www.kumiq.app/contact) to have it added to a domain (for example marketing or engineering). The change applies when Claude Code next refreshes your sign-in, within an hour, or right away after `claude mcp login plugin:kumiq:kumiq`. |
 | Tools fail with 401 | Your sign-in is no longer valid. Sign in again from `/mcp`. |
 | The `plugin:kumiq:kumiq` server can't connect | Check your network connection to `https://mcp.kumiq.app`. Run `/mcp` to see the server's status. |
 | Tool names conflict or appear twice | Uninstall KumiQ's internal `kumiq` plugin. See [Install](#install). |

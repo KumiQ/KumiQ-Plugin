@@ -2,16 +2,16 @@
 
 > **Alpha.** This plugin is in early testing. It needs a KumiQ account, and its behavior may change between versions.
 
-[KumiQ](https://www.kumiq.app) keeps your company's standards and workflows in one place. This plugin connects Claude Code to KumiQ, so Claude can look up the standards that apply to a task before it changes your code.
+[KumiQ](https://www.kumiq.app) keeps your company's standards and workflows in one place. This plugin connects Claude Code to KumiQ, so Claude can look up the standards and workflows that apply to a task before it starts: changing code, writing a campaign brief, preparing a budget or drafting a people policy.
 
 KumiQ brings your organization's standards and workflows to every department, starting with engineering.
 
 ## What it provides
 
 - **The KumiQ MCP server** at `https://mcp.kumiq.app/mcp`, with these tools:
-  - `get_standards`: the standards that apply to the kind of work, such as a bug fix, a config change or docs, plus your company's workflow stages.
+  - `get_standards`: the standards that apply to the kind of work, such as a bug fix, a config change or docs, plus the workflows that apply to you and guidance on which one to follow.
   - `get_standard`: one standard in full.
-  - `list_workflow_skills` and `get_workflow_skill`: your company's workflow skills for each stage of the work. Several workflows can apply (for example engineering and marketing); Claude picks the one whose description fits the task.
+  - `list_workflow_skills` and `get_workflow_skill`: your company's workflow skills for each stage of the work. Engineering workflows have specification, planning, implementation and review stages; marketing, finance and HR workflows need only an implementation stage. When several workflows apply, Claude picks the one whose description fits the task.
   - `list_standard_companies` and `list_company_standards`: your company and its current standards, read-only. Company users see only their own company; KumiQ staff can choose any company.
   - `report_review`: records the result of a finished code review in your company's KumiQ metrics: the verdict, the number of findings in each group and the standards the review checked. It's the only tool that writes data, and it never receives code or finding text. Your company's code-reviewer workflow skill asks Claude to call it once at the end of a review.
 - **Guidance from the KumiQ server** that tells Claude when to retrieve your company's standards. It's advice only and blocks nothing.
@@ -21,7 +21,7 @@ Standards and workflows cover only the domains (engineering, marketing, finance,
 ## Requirements
 
 - Claude Code.
-- A KumiQ account that belongs to a company. No account yet? [Request access](https://www.kumiq.app/contact) and mention the Claude Code plugin.
+- A KumiQ account that belongs to a company. The account also needs at least one KumiQ domain (engineering, marketing, finance or HR); KumiQ assigns domains, and without one every tool returns `NO_DOMAIN_ASSIGNED`. No account yet? [Request access](https://www.kumiq.app/contact) and mention the Claude Code plugin.
 - Access that KumiQ has granted to that account, on a paid subscription or a free trial, alpha, beta or pilot program, or under another written agreement with KumiQ, and use under the terms KumiQ provides for it. The plugin's license requires it to install and use the plugin.
 
 ## Install

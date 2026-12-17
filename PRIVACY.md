@@ -6,7 +6,7 @@ This page describes what the KumiQ plugin for Claude Code (version 0.1.10, alpha
 
 **Sign-in.** When you sign in, Claude Code runs a standard OAuth sign-in with KumiQ's identity provider (Amazon Cognito) in your browser. Claude Code stores the resulting tokens on your machine, in your system keychain (macOS) or its credentials file. It sends the access token to KumiQ with each tool call.
 
-**Tool calls.** When Claude calls a KumiQ tool, Claude Code sends the call to `https://mcp.kumiq.app`. The arguments are task types (such as `bug-fix` or `docs`), standard IDs, workflow skill IDs, workflow IDs, workflow stages, revisions, company IDs and repository names (as `owner/name`, such as `example-org/example-repo`). KumiQ uses your sign-in to find your company and returns that company's standards and workflow skills.
+**Tool calls.** When Claude calls a KumiQ tool, Claude Code sends the call to `https://mcp.kumiq.app`. The arguments are task types (such as `bug-fix` or `docs`), standard IDs, workflow skill IDs, workflow IDs, workflow stages, revisions, company IDs and repository names (as `owner/name`, such as `example-org/example-repo`). KumiQ uses your sign-in to find your company and the domains (engineering, marketing, finance or HR) KumiQ assigned to your account, and returns that company's standards and workflow skills for those domains.
 
 **Review results.** At the end of a code review, your company's code-reviewer workflow skill asks Claude to call `report_review` once. That call sends:
 
