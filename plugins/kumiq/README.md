@@ -23,7 +23,7 @@ Standards and workflows cover only the domains (engineering, marketing, finance,
 ## Requirements
 
 - Claude Code.
-- A KumiQ account that belongs to a company. The account also needs at least one KumiQ domain (engineering, marketing, finance or HR); KumiQ assigns domains, and without one the standards and workflow tools return `NO_DOMAIN_ASSIGNED`. No account yet? [Request access](https://www.kumiq.app/contact) and mention the Claude Code plugin.
+- A KumiQ account that belongs to a company. KumiQ assigns domains (engineering, marketing, finance or HR); an account without one gets engineering. No account yet? [Request access](https://www.kumiq.app/contact) and mention the Claude Code plugin.
 - Access that KumiQ has granted to that account, on a paid subscription or a free trial, alpha, beta or pilot program, or under another written agreement with KumiQ, and use under the terms KumiQ provides for it. The plugin's license requires it to install and use the plugin.
 
 ## Install
