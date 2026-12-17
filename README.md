@@ -11,10 +11,12 @@ KumiQ brings your organization's standards and workflows to every department, st
 - **The KumiQ MCP server.** Claude can call these tools:
   - `get_standards`: the standards that apply to the kind of work (for example a bug fix, a config change or docs), plus guidance on which workflow to follow.
   - `get_standard`: one standard in full.
-  - `list_workflow_skills` and `get_workflow_skill`: your company's workflow skills for each stage of the work (specification, planning, implementation, review).
+  - `list_workflow_skills` and `get_workflow_skill`: your company's workflow skills for each stage of the work. Engineering workflows have specification, planning, implementation and review stages; marketing, finance and HR workflows need only an implementation stage. When several workflows apply, Claude picks the one whose description fits the task.
   - `list_standard_companies` and `list_company_standards`: your company and its current standards, read-only. Company users see only their own company; KumiQ staff can choose any company.
   - `report_review`: records the result of a finished code review in your company's KumiQ metrics: the verdict, the number of findings in each group and the standards the review checked. It's the only tool that writes data, and it never receives code or finding text. Your company's code-reviewer workflow skill asks Claude to call it once at the end of a review.
 - **Guidance from the KumiQ server.** When the server connects, it tells Claude when to call `get_standards`: a task is covered by your company's standards only once they have been retrieved for it. The guidance is advice only and blocks nothing.
+
+Standards and workflows are grouped by domain: engineering, marketing, finance and HR. You get only those of the domains your company admin assigned to your account, so a marketing user doesn't receive engineering standards.
 
 The tools appear in Claude Code as `mcp__plugin_kumiq_kumiq__<tool>`.
 
@@ -112,6 +114,7 @@ See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 | `plugin:kumiq:kumiq` shows as needing authentication in `/mcp` | Your sign-in is missing or expired. Sign in again from `/mcp`. If it still needs authentication right after sign-in succeeds, see the next row. |
 | Sign-in succeeds, but the server immediately needs authentication again | Your KumiQ account isn't linked to a company yet, so KumiQ refuses the connection. Signing in again won't help. [Contact KumiQ](https://www.kumiq.app/contact) to have your account linked. |
 | Sign-in fails with a port or redirect error | Free port 19271 (see [Sign in](#sign-in)), then try again. |
+| Tools fail with `NO_DOMAIN_ASSIGNED` | Your account isn't in any KumiQ domain yet, so no standards or workflows apply to it. Ask your company admin to add it to a domain (for example marketing or engineering), then sign in again from `/mcp`. |
 | Tools fail with 401 | Your sign-in is no longer valid. Sign in again from `/mcp`. |
 | The `plugin:kumiq:kumiq` server can't connect | Check your network connection to `https://mcp.kumiq.app`. Run `/mcp` to see the server's status. |
 | Tool names conflict or appear twice | Uninstall KumiQ's internal `kumiq` plugin. See [Install](#install). |
