@@ -5,7 +5,7 @@ All notable changes to the KumiQ plugin are listed here. Versions follow [semant
 ## 0.1.10 (alpha)
 
 - The READMEs describe domains. KumiQ now groups standards and workflows by domain (engineering, marketing, finance and HR) and returns only those of the domains assigned to your account. A company can have several workflows, and Claude picks the one whose description fits the task. Marketing, finance and HR get a default workflow with an implementation stage, where your company adds its own skills, and a review stage, where KumiQ's new `work-reviewer` skill by default checks the finished work against the requirements and your company's standards and records the result with `report_review`, so the results appear in the KumiQ dashboard the same way code reviews do.
-- The intro and the campaign example say that KumiQ ships no marketing, finance or HR standards: your company adds its own standards and skills in the KumiQ dashboard.
+- The intro and the campaign example say that for marketing, finance and HR KumiQ provides two baseline standards (credentials and personal or confidential information) and your company adds its other standards and skills in the KumiQ dashboard.
 - The READMEs and PRIVACY.md describe `report_review` as recording the result of a review, not only a code review.
 - The troubleshooting table explains what to do when you get engineering standards for other work: the account isn't in that domain yet, and KumiQ adds it on request.
 - PRIVACY.md now lists the optional workflow ID among the tool arguments and says KumiQ reads the account's domains from the sign-in.

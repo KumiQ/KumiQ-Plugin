@@ -4,7 +4,7 @@
 
 [KumiQ](https://www.kumiq.app) keeps your company's standards and workflows in one place. This plugin connects Claude Code to KumiQ, so Claude can look up the standards and workflows that apply to a task before it starts: changing code, writing a campaign brief, preparing a budget or drafting a people policy.
 
-KumiQ provides engineering standards. For marketing, finance and HR, KumiQ ships no standards: your company adds its own standards and skills in the KumiQ dashboard, and KumiQ provides the task types and a default workflow with a review stage.
+KumiQ provides engineering standards. For marketing, finance and HR, KumiQ provides two baseline standards (keeping credentials out of shared work, and sharing personal or confidential information only with its intended audience), the task types and a default workflow with a review stage; your company adds its other standards and skills in the KumiQ dashboard.
 
 KumiQ brings your organization's standards and workflows to every department, starting with engineering.
 
