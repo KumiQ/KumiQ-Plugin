@@ -4,9 +4,15 @@
 
 Please report security issues privately. Don't open a public issue.
 
-On GitHub, open this repository's **Security** tab and choose **Report a vulnerability**. Describe the issue, the steps to reproduce it, and the impact you expect. KumiQ will acknowledge your report and keep you updated while we fix it.
+On GitHub, open this repository's **Security** tab and choose **Report a vulnerability**. Describe the issue, the steps to reproduce it, and the impact you expect.
 
-This covers the plugin in this repository and the KumiQ MCP server it connects to (`https://mcp.kumiq.app`).
+This covers the plugin in this repository, KumiQ's private Claude Code plugin in `KumiQ/agent-plugins`, and the KumiQ MCP server they connect to (`https://mcp.kumiq.app`). For an issue in the private plugin, say so in your report.
+
+## How fast we answer
+
+- We acknowledge your report within 3 working days.
+- We send you an update at least every 14 days until the issue is closed.
+- We aim to release a fix for a critical issue within 30 days.
 
 ## What this repository contains
 
