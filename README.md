@@ -13,10 +13,10 @@ KumiQ brings your organization's standards and workflows to every department, st
 - **The KumiQ MCP server.** Claude can call these tools:
   - `get_standards`: the standards that apply to the kind of work (for example a bug fix, a config change or docs), plus guidance on which workflow to follow.
   - `get_standard`: one standard in full.
-  - `list_workflow_skills` and `get_workflow_skill`: your company's workflow skills for each stage of the work. Engineering workflows have specification, planning, implementation and review stages. Marketing, finance and HR get a default workflow with two stages: implementation, which has no KumiQ skills, so your company adds its own; and review, where KumiQ's `work-reviewer` skill by default checks the finished work against the requirements and your company's standards. When several workflows apply, Claude picks the one whose description fits the task.
+  - `list_workflow_skills` and `get_workflow_skill`: your company's workflow skills for each stage of the work. Engineering workflows have specification, planning, implementation and review stages. Marketing, finance and HR get a default workflow with two stages: implementation, which has no KumiQ skills, so your company adds its own; and review, where KumiQ's `work-reviewer` skill by default checks the finished work against the requirements and your company's standards. When several workflows apply, each has a description of the work it is for.
   - `list_standard_companies` and `list_company_standards`: your company and its current standards, read-only. Company users see only their own company and the standards of their domains; KumiQ staff can choose any company.
-  - `report_review`: records the result of a finished review in your company's KumiQ metrics: the verdict, the number of findings in each group and the standards the review checked. It's the only tool that writes data, and it never receives code, the reviewed work or finding text. The review skill (`code-reviewer` for engineering, `work-reviewer` by default for marketing, finance and HR) asks Claude to call it once at the end of a review, so every domain's review results appear in the KumiQ dashboard the same way.
-- **Guidance from the KumiQ server.** When the server connects, it tells Claude when to call `get_standards`: a task is covered by your company's standards only once they have been retrieved for it. The guidance is advice only and blocks nothing.
+  - `report_review`: records the result of a finished review in your company's KumiQ metrics: the verdict, the number of findings in each group and the standards the review checked. It's the only tool that writes data, and it never receives code, the reviewed work or finding text. KumiQ's review skills (`code-reviewer` for engineering, `work-reviewer` by default for marketing, finance and HR) end with this step, once per review, so every domain's review results appear in the KumiQ dashboard the same way.
+- **Guidance from the KumiQ server.** When the server connects, it explains how its tools work: a task is covered by your company's standards only once `get_standards` has retrieved them for it. The guidance is advice only and blocks nothing.
 
 Standards and workflows are grouped by domain: engineering, marketing, finance and HR. You get only those of the domains KumiQ assigned to your account, so a marketing user doesn't receive engineering standards.
 
@@ -80,7 +80,7 @@ Claude Code stores your sign-in in your system keychain (macOS) or its credentia
 
 ## Use
 
-Start working as usual. The KumiQ server's guidance tells Claude to call `get_standards` for a task. You can also ask for it directly, for example:
+Start working as usual. Claude can call `get_standards` when a task needs your company's standards. You can also ask for it directly, for example:
 
 ```text
 Get the KumiQ standards for this bug fix before you start.
