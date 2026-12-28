@@ -6,8 +6,6 @@ KumiQ keeps your company's standards and workflows in one place. This plugin con
 
 KumiQ provides engineering standards. For marketing, finance and HR, KumiQ provides two baseline standards (keeping credentials out of shared work, and sharing personal or confidential information only with its intended audience), the task types and a default workflow with a review stage; your company adds its other standards and skills in the KumiQ dashboard.
 
-KumiQ brings your organization's standards and workflows to every department, starting with engineering.
-
 ## What it provides
 
 The plugin connects to one MCP server, run by KumiQ. It offers these tools:
@@ -25,7 +23,7 @@ Standards and workflows cover only the domains (engineering, marketing, finance,
 ## Requirements
 
 - Claude Code.
-- A KumiQ account that belongs to a company. KumiQ assigns domains (engineering, marketing, finance or HR); an account without one gets engineering. No account yet? Request access on the contact page of the KumiQ website and mention the Claude Code plugin.
+- A KumiQ account that belongs to a company. KumiQ assigns domains (engineering, marketing, finance or HR); an account without one gets engineering. If you also do engineering work, ask for both domains: once an account has a domain, it no longer gets engineering by default. No account yet? Request access on the contact page of the KumiQ website and mention the Claude Code plugin.
 - Access that KumiQ has granted to that account, on a paid subscription or a free trial, alpha, beta or pilot program, or under another written agreement with KumiQ, and use under the terms KumiQ provides for it. The plugin's license requires it to install and use the plugin.
 
 ## Install and sign in
@@ -38,7 +36,7 @@ The main README in the KumiQ-Plugin repository on GitHub has the install, update
 
 ## Privacy and security
 
-The plugin doesn't read your files and doesn't send your code, prompts or conversation to KumiQ. Tool calls send only short values such as task types and skill IDs. At the end of a review, report_review sends the verdict, the finding counts and the IDs and versions of the standards checked, never code or finding text. The plugin runs no hooks or scripts on your machine and collects no other usage data. The repository's privacy page and security policy have the details.
+The plugin doesn't read your files and doesn't send your code, prompts or conversation to KumiQ. Tool calls send only short values such as task types and skill IDs. At the end of a review, report_review sends the verdict, the finding counts and the IDs and versions of the standards checked, never code, the reviewed work or finding text. The plugin runs no hooks or scripts on your machine and collects no other usage data. The repository's privacy page and security policy have the details.
 
 ## License
 

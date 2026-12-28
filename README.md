@@ -6,8 +6,6 @@
 
 KumiQ provides engineering standards. For marketing, finance and HR, KumiQ provides two baseline standards (keeping credentials out of shared work, and sharing personal or confidential information only with its intended audience), the task types and a default workflow with a review stage; your company adds its other standards and skills in the KumiQ dashboard.
 
-KumiQ brings your organization's standards and workflows to every department, starting with engineering.
-
 ## What the plugin provides
 
 - **The KumiQ MCP server.** Claude can call these tools:
@@ -25,7 +23,7 @@ The tools appear in Claude Code as `mcp__plugin_kumiq_kumiq__<tool>`.
 ## Requirements
 
 - [Claude Code](https://code.claude.com/docs).
-- A KumiQ account that belongs to a company. An account without a company can sign in but can't connect. KumiQ assigns domains (engineering, marketing, finance or HR); an account without one gets engineering. No account yet? [Request access](https://www.kumiq.app/contact) and mention the Claude Code plugin. We reply within 2 business days.
+- A KumiQ account that belongs to a company. An account without a company can sign in but can't connect. KumiQ assigns domains (engineering, marketing, finance or HR); an account without one gets engineering. If you also do engineering work, ask for both domains: once an account has a domain, it no longer gets engineering by default. No account yet? [Request access](https://www.kumiq.app/contact) and mention the Claude Code plugin. We reply within 2 business days.
 - Access that KumiQ has granted to that account, on a paid subscription or a free trial, alpha, beta or pilot program, or under another written agreement with KumiQ, and use under the terms KumiQ provides for it. The plugin's [license](#license) requires it to install and use the plugin.
 
 ## Install
@@ -90,7 +88,7 @@ Get the KumiQ standards for this bug fix before you start.
 Get the KumiQ standards and workflow for this product launch campaign before you draft it.
 ```
 
-For a campaign, KumiQ returns its two baseline standards for marketing plus the marketing standards and skills your company added in the KumiQ dashboard. When the draft is done, the default review stage checks it against the requirements and those standards.
+If your account is in the marketing domain, KumiQ returns its two baseline standards for marketing plus the marketing standards and skills your company added in the KumiQ dashboard. When the draft is done, the default review stage checks it against the requirements and those standards.
 
 ## Update
 
@@ -122,7 +120,7 @@ See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 | `plugin:kumiq:kumiq` shows as needing authentication in `/mcp` | Your sign-in is missing or expired. Sign in again from `/mcp`. If it still needs authentication right after sign-in succeeds, see the next row. |
 | Sign-in succeeds, but the server immediately needs authentication again | Your KumiQ account isn't linked to a company yet, so KumiQ refuses the connection. Signing in again won't help. [Contact KumiQ](https://www.kumiq.app/contact) to have your account linked. |
 | Sign-in fails with a port or redirect error | Free port 19271 (see [Sign in](#sign-in)), then try again. |
-| You get engineering standards for marketing, finance or HR work | Your account isn't in that KumiQ domain yet, and an account without a domain gets engineering. [Contact KumiQ](https://www.kumiq.app/contact) to have it added to the domain. The change applies when your sign-in next refreshes, or right away after `claude mcp login plugin:kumiq:kumiq`. |
+| You get engineering standards for marketing, finance or HR work | Your account isn't in that KumiQ domain yet, and an account without a domain gets engineering. [Contact KumiQ](https://www.kumiq.app/contact) to have it added to the domain. If you also do engineering work, ask for both domains: once an account has a domain, it no longer gets engineering by default. The change applies when your sign-in next refreshes, or right away after `claude mcp login plugin:kumiq:kumiq`. |
 | Tools fail with 401 | Your sign-in is no longer valid. Sign in again from `/mcp`. |
 | The `plugin:kumiq:kumiq` server can't connect | Check your network connection to `https://mcp.kumiq.app`. Run `/mcp` to see the server's status. |
 | Tool names conflict or appear twice | Uninstall KumiQ's internal `kumiq` plugin. See [Install](#install). |
