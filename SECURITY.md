@@ -6,7 +6,7 @@ Please report security issues privately. Don't open a public issue.
 
 On GitHub, open this repository's **Security** tab and choose **Report a vulnerability**. Describe the issue, the steps to reproduce it, and the impact you expect. Leave out credentials, access tokens and customer content.
 
-If you can't use the GitHub form, for example because you have no GitHub account or you reached its submission limit, email <info@kumiq.app> with the subject "Security report". Say only that you found a security issue and how we can reach you. We'll agree with you on a secure way to send the details; please don't put them in the first email.
+If you can't use the GitHub form, for example because you have no GitHub account or you reached its submission limit, email <security@kumiq.app> with the subject "Security report". Say only that you found a security issue and how we can reach you. We'll agree with you on a secure way to send the details; please don't put them in the first email.
 
 This covers the plugin in this repository, KumiQ's private Claude Code plugin in `KumiQ/agent-plugins`, and the KumiQ MCP server they connect to (`https://mcp.kumiq.app`). For an issue in the private plugin, say so in your report.
 
