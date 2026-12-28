@@ -12,6 +12,7 @@ All notable changes to the KumiQ plugin are listed here. Versions follow [semant
 - `list_company_standards` also shows only the standards of your domains (KumiQ server change).
 - Requirements say KumiQ assigns domains and an account without one gets engineering; the intro and examples cover work beyond code; troubleshooting says a new domain takes effect when your sign-in next refreshes, without naming a fixed time.
 - The READMEs and PRIVACY.md describe what the KumiQ server and its review skills do, instead of saying what they tell or ask Claude to do.
+- The README inside the plugin is now plain text, without commands, code blocks or links. The install, update and sign-in steps are in the main README of this repository.
 - Adds the marketing, finance and hr keywords. The plugin's behavior is unchanged.
 
 ## 0.1.9 (alpha)
