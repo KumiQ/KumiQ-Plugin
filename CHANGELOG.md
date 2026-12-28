@@ -5,7 +5,7 @@ All notable changes to the KumiQ plugin are listed here. Versions follow [semant
 ## 0.1.11 (alpha)
 
 - KumiQ is now listed in Claude's directory. The main README links the plugin's directory listing and the KumiQ connector listing for claude.ai and Claude Desktop, and says to install the plugin from one source only: the directory or this repository's marketplace.
-- The README's update steps now say they're for the marketplace install, because the directory delivers new versions itself. The troubleshooting row for duplicate tools also covers a plugin installed from both sources.
+- The README's update steps now say they're for the marketplace install, because the directory delivers new versions itself. A new troubleshooting row covers having the plugin from both sources, and Install says what the directory copy needs.
 - The plugin's behavior is unchanged.
 
 ## 0.1.9 (alpha)
