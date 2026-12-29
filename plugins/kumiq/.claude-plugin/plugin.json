@@ -10,7 +10,7 @@
   "homepage": "https://www.kumiq.app",
   "repository": "https://github.com/KumiQ/KumiQ-Plugin",
   "license": "LicenseRef-KumiQ-Proprietary",
-  "keywords": ["standards", "code-quality", "workflow", "mcp"],
+  "keywords": ["standards", "workflow", "code-quality", "marketing", "finance", "hr", "mcp"],
   "documentationUrl": "https://github.com/KumiQ/KumiQ-Plugin#readme",
   "supportUrl": "https://github.com/KumiQ/KumiQ-Plugin/issues",
   "privacyPolicyUrl": "https://www.kumiq.app/privacy"
