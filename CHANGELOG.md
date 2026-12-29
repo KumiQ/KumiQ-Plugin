@@ -2,6 +2,14 @@
 
 All notable changes to the KumiQ plugin are listed here. Versions follow [semantic versioning](https://semver.org).
 
+## 0.1.10 (alpha)
+
+- The READMEs describe domains and several workflows. KumiQ now groups standards and workflows by domain (engineering, marketing, finance and HR) and returns only those of the domains assigned to your account. An account without a domain gets engineering. Marketing, finance and HR get two baseline standards and a default workflow; your company adds the rest in the KumiQ dashboard.
+- `report_review` now records the result of any review, not only a code review. KumiQ's new `work-reviewer` skill uses it for marketing, finance and HR work.
+- The README inside the plugin is now plain text, without commands, code blocks or links. The install, update and sign-in steps are in the main README of this repository.
+- PRIVACY.md lists the optional workflow ID among the tool arguments and says KumiQ reads the account's domains from the sign-in.
+- Adds the marketing, finance and hr keywords. The plugin's behavior is unchanged.
+
 ## 0.1.9 (alpha)
 
 - The READMEs and PRIVACY.md now describe `report_review`, the seventh KumiQ tool, which the KumiQ server added on 2026-12-06. At the end of a code review, your company's code-reviewer workflow skill asks Claude to call it once with the verdict, the number of findings in each group and the IDs and versions of the standards the review checked. It never receives code or finding text. PRIVACY.md describes what is stored, the 90-day retention and the daily limits, and no longer says the plugin collects no usage metrics.
