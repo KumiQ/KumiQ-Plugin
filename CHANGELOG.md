@@ -2,6 +2,12 @@
 
 All notable changes to the KumiQ plugin are listed here. Versions follow [semantic versioning](https://semver.org).
 
+## 0.1.11 (alpha)
+
+- KumiQ is now listed in Claude's directory. The main README links the plugin's directory listing and the KumiQ connector listing for claude.ai and Claude Desktop, and says to install the plugin from one source only: the directory or this repository's marketplace.
+- The README's update steps now say they're for the marketplace install, because the directory delivers new versions itself. A new troubleshooting row covers having the plugin from both sources, and Install says what the directory copy needs.
+- The plugin's behavior is unchanged.
+
 ## 0.1.10 (alpha)
 
 - The READMEs describe domains and several workflows. KumiQ now groups standards and workflows by domain (engineering, marketing, finance and HR) and returns only those of the domains assigned to your account. An account without a domain gets engineering. Marketing, finance and HR get two baseline standards and a default workflow; your company adds the rest in the KumiQ dashboard.
